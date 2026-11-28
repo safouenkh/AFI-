@@ -18,9 +18,20 @@ EMPTY_TILE = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAD
 TILE = re.compile(r'/gis-assets/_vendor/tile\.openstreetmap\.org/\d{1,2}/\d{1,7}/\d{1,7}\.png')
 
 
+def dalila_origin():
+    """Origin of the Dalila chat API, read from <meta name="dalila-api"> in index.html (single source of truth).
+    The bubble (dalila-bulle.js) calls this API; the CSP allows it and nothing else."""
+    html = (ROOT / 'public' / 'index.html').read_text(encoding='utf-8')
+    m = re.search(r'<meta name="dalila-api" content="(https?://[A-Za-z0-9.:\[\]-]+)/', html)
+    return m.group(1) if m else ''
+
+
+DALILA = dalila_origin()
+
+
 class Handler(StaticHandler):
     csp = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
-           "connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; "
+           f"connect-src 'self'{(' ' + DALILA) if DALILA else ''}; font-src 'self'; object-src 'none'; base-uri 'none'; "
            "form-action 'none'; frame-ancestors 'none'; worker-src 'none'; manifest-src 'self'")
     long_cache_prefixes = ('/animation/', '/gis-assets/_vendor/')
 

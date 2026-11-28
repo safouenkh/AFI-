@@ -1,0 +1,72 @@
+/* Bulle Dalila — couleurs du site (variables de style.css) */
+.dalila-lanceur{position:fixed;inset-inline-end:1.25rem;bottom:1.25rem;z-index:900;display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:.7rem 1.15rem;border:0;border-radius:999px;background:var(--brand,#0b4965);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(7,53,76,.28);transition:transform .15s ease,background .15s ease}
+.dalila-lanceur:hover{background:var(--deep,#07354c)}.dalila-lanceur:active{transform:scale(.97)}
+.dalila-bulle-icone{font-size:1.25rem;line-height:1}
+.dalila-ouverte .dalila-lanceur{display:none}
+.dalila-panneau{position:fixed;inset-inline-end:1.25rem;bottom:1.25rem;z-index:901;width:min(410px,calc(100vw - 2.5rem));height:min(640px,calc(100vh - 2.5rem));display:flex;flex-direction:column;background:#fff;color:var(--ink,#132e42);border:1px solid var(--line,#d6e1e4);border-radius:14px;box-shadow:0 24px 60px rgba(7,53,76,.25);overflow:hidden;font-size:.95rem}
+.dalila-panneau[hidden]{display:none}
+.dalila-entete{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.75rem .85rem;background:var(--deep,#07354c);color:#fff}
+.dalila-identite{display:flex;align-items:center;gap:.65rem;min-width:0}
+.dalila-identite h2{margin:0;font-size:1.05rem;line-height:1.2}.dalila-identite p{margin:0;font-size:.78rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:12rem}
+.dalila-avatar{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--deep,#07354c);font-weight:700}
+.dalila-actions{display:flex;gap:.15rem;flex:none}
+.dalila-icone{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:1rem}
+.dalila-icone:hover,.dalila-icone[aria-pressed="true"]{background:rgba(255,255,255,.16)}
+.dalila-vue .dalila-icone{color:var(--muted,#4e626f)}.dalila-vue .dalila-icone:hover{background:var(--pale,#f1f6f6)}
+.dalila-corps{flex:1;display:flex;flex-direction:column;min-height:0}
+.dalila-fil{flex:1;overflow-y:auto;padding:1rem .85rem;display:flex;flex-direction:column;gap:.7rem;background:var(--pale,#f1f6f6)}
+.dalila-message{max-width:88%;padding:.6rem .8rem;border-radius:12px;line-height:1.5;overflow-wrap:anywhere}
+.dalila-message p{margin:0 0 .4rem}.dalila-message p:last-child{margin-bottom:0}
+.dalila-message ul{margin:.2rem 0 .4rem;padding-inline-start:1.2rem}
+.dalila-dalila{align-self:flex-start;background:#fff;border:1px solid var(--line,#d6e1e4);border-end-start-radius:4px}
+.dalila-utilisateur{align-self:flex-end;background:var(--brand,#0b4965);color:#fff;border-end-end-radius:4px}
+.dalila-utilisateur .dalila-note{color:#fff;opacity:.9}
+.dalila-erreur{align-self:stretch;max-width:none;background:#fdecee;color:var(--red,#ae2632);border:1px solid #f3c6cc}
+p.dalila-erreur{padding:.5rem .7rem;border-radius:8px}
+.dalila-note{font-size:.8rem;color:var(--muted,#4e626f);margin:.35rem 0 0}
+.dalila-choix{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.dalila-choix button{border:1px solid var(--brand,#0b4965);background:#fff;color:var(--brand,#0b4965);border-radius:999px;padding:.35rem .8rem;font-weight:700;font-size:.85rem}
+.dalila-choix button:hover:not(:disabled){background:#e9f1f2}.dalila-choix button:disabled{opacity:.5;cursor:default}
+.dalila-details{margin-top:.55rem;font-size:.82rem;border-top:1px solid var(--line,#d6e1e4);padding-top:.4rem}
+.dalila-details summary{cursor:pointer;font-weight:700;color:var(--brand,#0b4965)}
+.dalila-details ul{margin:.35rem 0 0;padding-inline-start:1.1rem}.dalila-details small{color:var(--muted,#4e626f)}
+.dalila-confirmer summary{color:#8a5a00}
+.dalila-attente{display:flex;align-items:center;gap:.6rem;color:var(--muted,#4e626f);font-size:.88rem}
+.dalila-points{display:inline-flex;gap:3px}.dalila-points i{width:6px;height:6px;border-radius:50%;background:var(--brand,#0b4965);animation:dalila-point 1s infinite ease-in-out}
+.dalila-points i:nth-child(2){animation-delay:.15s}.dalila-points i:nth-child(3){animation-delay:.3s}
+@keyframes dalila-point{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.dalila-formulaire{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:.3rem .5rem;padding:.65rem .75rem;border-top:1px solid var(--line,#d6e1e4);background:#fff}
+.dalila-saisie{grid-row:1;grid-column:1;resize:none;min-height:44px;max-height:140px;padding:.6rem .75rem;border:1px solid var(--line,#d6e1e4);border-radius:10px;font:inherit;color:inherit}
+.dalila-saisie:focus{outline:3px solid #ac420f;outline-offset:1px}
+.dalila-envoyer{grid-row:1;grid-column:2;align-self:end;min-height:44px;padding:0 1rem;border:0;border-radius:10px;background:var(--brand,#0b4965);color:#fff;font-weight:700}
+.dalila-envoyer:disabled{opacity:.55;cursor:default}
+.dalila-compteur{grid-row:2;grid-column:1;font-size:.72rem;color:var(--muted,#4e626f)}
+.dalila-vue{flex:1;overflow-y:auto;padding:1rem}
+.dalila-vue h3{margin:0 0 .75rem;font-size:1.05rem}
+.dalila-vide{color:var(--muted,#4e626f)}
+.dalila-liste{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.4rem}
+.dalila-liste li{display:flex;align-items:center;gap:.3rem;border:1px solid var(--line,#d6e1e4);border-radius:10px}
+.dalila-ouvrir{flex:1;min-width:0;display:grid;gap:.1rem;padding:.6rem .75rem;border:0;background:transparent;text-align:start;color:inherit}
+.dalila-ouvrir span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dalila-ouvrir small{color:var(--muted,#4e626f)}
+.dalila-ouvrir:hover{background:var(--pale,#f1f6f6);border-radius:10px}
+.dalila-compte{display:grid;gap:.35rem}
+.dalila-compte label{font-weight:700;font-size:.85rem;margin-top:.35rem}
+.dalila-compte input[type=email],.dalila-compte input[type=password],.dalila-compte input[type=text]{min-height:44px;padding:.5rem .7rem;border:1px solid var(--line,#d6e1e4);border-radius:8px;font:inherit}
+.dalila-compte small{color:var(--muted,#4e626f);font-size:.78rem}
+.dalila-accord{display:flex;gap:.5rem;align-items:flex-start;margin-top:.5rem}.dalila-accord label{font-weight:400;font-size:.8rem;margin:0}
+.dalila-accord input{margin-top:.25rem;flex:none}
+.dalila-onglets{display:flex;gap:.3rem;margin-bottom:.4rem;background:var(--pale,#f1f6f6);border-radius:10px;padding:.25rem}
+.dalila-onglets button{flex:1;border:0;background:transparent;padding:.5rem;border-radius:8px;font-weight:700;color:var(--muted,#4e626f)}
+.dalila-onglets button[aria-selected="true"]{background:#fff;color:var(--brand,#0b4965);box-shadow:0 1px 4px rgba(7,53,76,.12)}
+.dalila-bouton{margin-top:.75rem;min-height:46px;border:1px solid var(--brand,#0b4965);border-radius:8px;background:var(--brand,#0b4965);color:#fff;font-weight:700;padding:.5rem 1rem}
+.dalila-bouton.secondaire{background:#fff;color:var(--brand,#0b4965)}
+.dalila-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.dalila-panneau a{color:var(--brand,#0b4965);font-weight:700}
+.dalila-utilisateur a{color:#fff}
+@media (max-width:600px){
+  .dalila-panneau{inset:0;width:100%;height:100%;border-radius:0;border:0}
+  .dalila-lanceur{inset-inline-end:1rem;bottom:1rem}
+  .dalila-lanceur-texte{display:none}.dalila-lanceur{width:56px;height:56px;padding:0;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.dalila-points i{animation:none}.dalila-lanceur{transition:none}}
+.dalila-bulle-icone{display:inline-flex}.dalila-pdf{display:inline-flex;align-items:center;gap:.25rem}

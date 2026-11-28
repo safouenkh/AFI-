@@ -71,6 +71,16 @@ python3 gis/server.py --port 8001
 python3 mirror.py serve --port 8000
 ```
 
+### Dalila chat bubble
+
+The redesigned site shows the Dalila assistant bubble (`redesign/public/dalila-bulle.js` and `dalila-bulle.css`, no dependency). It talks to the Dalila backend (separate repository), whose address is set once in `redesign/public/index.html`:
+
+```text
+<meta name="dalila-api" content="http://127.0.0.1:8020/api/dalila">
+```
+
+`redesign/server.py` reads that origin and allows it in `connect-src`; nothing else is opened. Start the Dalila backend with `SITE_ORIGINES=http://127.0.0.1:8002` (and `DALILA_COOKIE_SECURISE=false` over plain HTTP). Without the backend, the bubble opens and shows a connection error on the first message; the rest of the site is unchanged. Visitors chat without an account (kept 30 days); promoters can create an account (e-mail and password) and find their conversations again.
+
 ### Homepage video
 
 The homepage plays `redesign/public/animation/factory/` (150 frames for desktop and 150 for phones), extracted from the AI-generated source video `gemini_generated_video_bdadafa8.mp4` at the root of the repository. The frames are committed, so ffmpeg is not needed to run the site. To replace the video, see `docs/design/prompt-video-hero-usine.md`, then run:
