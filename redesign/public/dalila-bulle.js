@@ -10,11 +10,13 @@
   if (!meta || !/^https?:\/\//.test(meta.content)) return;
   const API = meta.content.replace(/\/+$/, '');
   const ORIGINE_API = new URL(API).origin;
+  // Mascotte (tête et épaules), servie par l'API de Dalila : fichier de l'AFI, jamais dans Git.
+  const AVATAR = ORIGINE_API + '/afi/dalila-avatar.png';
 
   const T = {
     fr: {ouvrir: 'Discuter avec Dalila', fermer: 'Fermer', titre: 'Dalila', sousTitre: 'Assistante de l’AFI',
       bienvenue: 'Bonjour, je suis Dalila, l’assistante de l’Agence Foncière Industrielle. Je peux vous aider à trouver un terrain, comprendre une démarche ou préparer votre demande. Écrivez dans votre langue.',
-      placeholder: 'Votre question…', envoyer: 'Envoyer', attente: 'Dalila cherche dans les données de l’AFI…',
+      placeholder: 'Votre question…', envoyer: 'Envoyer', attente: 'Dalila thinking…',
       historique: 'Mes conversations', nouvelle: 'Nouvelle conversation', compte: 'Mon compte', retour: 'Retour',
       aucune: 'Aucune conversation pour l’instant.', supprimer: 'Supprimer', confirmerSuppr: 'Supprimer définitivement cette conversation ?',
       sources: 'Sources', aConfirmer: 'À confirmer auprès de l’AFI', masquees: 'Vos données personnelles ont été retirées de ce message. Saisissez-les seulement sur la page du formulaire.',
@@ -30,7 +32,7 @@
         reseau: 'Connexion impossible avec Dalila. Vérifiez votre réseau.', defaut: 'Une erreur est survenue. Réessayez.'}},
     en: {ouvrir: 'Chat with Dalila', fermer: 'Close', titre: 'Dalila', sousTitre: 'AFI assistant',
       bienvenue: 'Hello, I am Dalila, the assistant of the Industrial Land Agency. I can help you find land, understand a procedure or prepare your application. Write in your own language.',
-      placeholder: 'Your question…', envoyer: 'Send', attente: 'Dalila is searching AFI data…',
+      placeholder: 'Your question…', envoyer: 'Send', attente: 'Dalila thinking…',
       historique: 'My conversations', nouvelle: 'New conversation', compte: 'My account', retour: 'Back',
       aucune: 'No conversations yet.', supprimer: 'Delete', confirmerSuppr: 'Permanently delete this conversation?',
       sources: 'Sources', aConfirmer: 'To be confirmed with AFI', masquees: 'Your personal data was removed from this message. Enter it only on the form page.',
@@ -46,7 +48,7 @@
         reseau: 'Cannot reach Dalila. Check your network.', defaut: 'Something went wrong. Try again.'}},
     ar: {ouvrir: 'تحدّث مع دليلة', fermer: 'إغلاق', titre: 'دليلة', sousTitre: 'مساعدة الوكالة العقارية الصناعية',
       bienvenue: 'مرحباً، أنا دليلة، مساعدة الوكالة العقارية الصناعية. يمكنني مساعدتك في إيجاد مقسم أو فهم إجراء أو إعداد مطلبك. اكتب بلغتك.',
-      placeholder: 'سؤالك…', envoyer: 'إرسال', attente: 'دليلة تبحث في بيانات الوكالة…',
+      placeholder: 'سؤالك…', envoyer: 'إرسال', attente: 'Dalila thinking…',
       historique: 'محادثاتي', nouvelle: 'محادثة جديدة', compte: 'حسابي', retour: 'رجوع',
       aucune: 'لا توجد محادثات بعد.', supprimer: 'حذف', confirmerSuppr: 'حذف هذه المحادثة نهائياً؟',
       sources: 'المصادر', aConfirmer: 'يجب التأكد منه لدى الوكالة', masquees: 'تم حذف بياناتك الشخصية من هذه الرسالة. أدخلها فقط في صفحة الاستمارة.',
@@ -101,6 +103,12 @@
     for (const [k, v] of Object.entries({width: taille, height: taille, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2',
       'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false'})) s.setAttribute(k, v);
     p.setAttribute('d', TRACES[nom]); s.append(p); return s;
+  };
+  /* Mascotte décorative (le nom « Dalila » est toujours écrit à côté) ; image absente : la lettre D la remplace. */
+  const avatar = (classe, taille) => {
+    const img = el('img', {src: AVATAR, alt: '', class: `dalila-mascotte ${classe}`, width: taille, height: taille, decoding: 'async', draggable: 'false'});
+    img.addEventListener('error', () => img.replaceWith(el('span', {class: `dalila-mascotte dalila-mascotte-repli ${classe}`, 'aria-hidden': 'true'}, 'D')), {once: true});
+    return img;
   };
   const lien = (href, texte, externe = true) => el('a', {href, target: externe ? '_blank' : null, rel: externe ? 'noopener noreferrer' : null}, texte);
 
@@ -169,7 +177,7 @@
 
   function construireEntete() {
     entete.replaceChildren(
-      el('div', {class: 'dalila-identite'}, el('span', {class: 'dalila-avatar', 'aria-hidden': 'true'}, 'D'),
+      el('div', {class: 'dalila-identite'}, avatar('dalila-avatar', 40),
         el('div', {}, el('h2', {id: 'dalila-titre'}, t('titre')), el('p', {}, etat.compte ? (etat.compte.nom || etat.compte.email) : t('sousTitre')))),
       el('div', {class: 'dalila-actions'},
         el('button', {type: 'button', class: 'dalila-icone', title: t('nouvelle'), 'aria-label': t('nouvelle'), onclick: () => nouvelle()}, icone('plus')),
@@ -182,7 +190,7 @@
   function textes() {
     const l = langue();
     panneau.lang = l; panneau.dir = l === 'ar' ? 'rtl' : 'ltr';
-    bouton.replaceChildren(el('span', {class: 'dalila-bulle-icone', 'aria-hidden': 'true'}, icone('bulle', 22)), el('span', {class: 'dalila-lanceur-texte'}, t('ouvrir')));
+    bouton.replaceChildren(avatar('dalila-lanceur-avatar', 40), el('span', {class: 'dalila-lanceur-texte'}, t('ouvrir')));
     bouton.setAttribute('aria-label', t('ouvrir'));
     saisie.placeholder = t('placeholder');
     formulaire.querySelector('label').textContent = t('placeholder');
@@ -191,6 +199,9 @@
     construireEntete();
     if (etat.vue !== 'chat') montrer(etat.vue);
   }
+
+  // Réponse de Dalila : la mascotte à côté de la bulle.
+  const ligneDalila = message => el('div', {class: 'dalila-ligne'}, avatar('dalila-message-avatar', 30), message);
 
   function ajouterMessage(role, texte, extra = {}) {
     const bulle = el('div', {class: `dalila-message dalila-${role}`});
@@ -202,11 +213,12 @@
         el('ul', {}, extra.a_confirmer.map(p => el('li', {dir: 'auto'}, p.texte, p.note ? el('small', {}, ' — ' + p.note) : null)))));
       if (extra.sources?.length) bulle.append(el('details', {class: 'dalila-details'}, el('summary', {}, `${t('sources')} (${extra.sources.length})`),
         el('ul', {}, extra.sources.map(s => { const u = s.url && lienSur(s.url); return el('li', {dir: 'auto'}, u ? lien(u, s.titre || u) : (s.titre || ''), s.date ? el('small', {}, ' · ' + s.date) : null); }))));
+      fil.append(ligneDalila(bulle));
     } else {
       bulle.append(el('p', {dir: 'auto'}, texte));
       if (extra.donnees_masquees?.length) bulle.append(el('p', {class: 'dalila-note'}, t('masquees')));
+      fil.append(bulle);
     }
-    fil.append(bulle);
     fil.scrollTop = fil.scrollHeight;
     return bulle;
   }
@@ -240,7 +252,8 @@
     fil.querySelectorAll('.dalila-choix button').forEach(b => { b.disabled = true; });
     ajouterMessage('utilisateur', texte);
     saisie.value = ''; compteur.textContent = t('compteur', {n: 0}); ajuster();
-    const attente = el('div', {class: 'dalila-message dalila-dalila dalila-attente', role: 'status'}, el('span', {class: 'dalila-points', 'aria-hidden': 'true'}, el('i'), el('i'), el('i')), t('attente'));
+    const attente = ligneDalila(el('div', {class: 'dalila-message dalila-dalila dalila-attente', role: 'status'},
+      el('span', {class: 'dalila-points', 'aria-hidden': 'true'}, el('i'), el('i'), el('i')), el('bdi', {}, t('attente'))));
     fil.append(attente); fil.scrollTop = fil.scrollHeight;
     try {
       if (!etat.conversation) {

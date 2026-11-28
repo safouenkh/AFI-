@@ -69,4 +69,13 @@ p.dalila-erreur{padding:.5rem .7rem;border-radius:8px}
   .dalila-lanceur-texte{display:none}.dalila-lanceur{width:56px;height:56px;padding:0;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.dalila-points i{animation:none}.dalila-lanceur{transition:none}}
+/* Mascotte de Dalila (avatar rond, fond blanc : l'image a des bords transparents) */
+.dalila-mascotte{flex:none;display:block;border-radius:50%;background:#fff;object-fit:cover;object-position:50% 20%}
+.dalila-mascotte-repli{display:grid;place-items:center;color:var(--deep,#07354c);font-weight:700}
+.dalila-lanceur-avatar{width:40px;height:40px;margin-inline-start:-.55rem;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.dalila-avatar{width:40px;height:40px;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.dalila-message-avatar{width:30px;height:30px;border:1px solid var(--line,#d6e1e4)}
+.dalila-ligne{align-self:flex-start;display:flex;align-items:flex-end;gap:.45rem;max-width:94%;min-width:0}
+.dalila-ligne .dalila-message{max-width:none;min-width:0}
+@media (max-width:600px){.dalila-lanceur-avatar{width:48px;height:48px;margin:0}}
 .dalila-bulle-icone{display:inline-flex}.dalila-pdf{display:inline-flex;align-items:center;gap:.25rem}

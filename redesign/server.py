@@ -30,7 +30,9 @@ DALILA = dalila_origin()
 
 
 class Handler(StaticHandler):
-    csp = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+    # img-src : la mascotte de Dalila est servie par l'API de Dalila (même origine que connect-src)
+    csp = ("default-src 'self'; script-src 'self'; style-src 'self'; "
+           f"img-src 'self' data:{(' ' + DALILA) if DALILA else ''}; "
            f"connect-src 'self'{(' ' + DALILA) if DALILA else ''}; font-src 'self'; object-src 'none'; base-uri 'none'; "
            "form-action 'none'; frame-ancestors 'none'; worker-src 'none'; manifest-src 'self'")
     long_cache_prefixes = ('/animation/', '/gis-assets/_vendor/')
