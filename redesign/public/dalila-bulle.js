@@ -26,6 +26,9 @@
       compteCree: 'Compte créé. Vos conversations de ce navigateur sont dans votre compte.', bienvenueCompte: 'Vous êtes connecté.',
       formulaire: 'Ouvrir le formulaire prérempli', etude: 'Ouvrir l’étude de mon projet (PDF)', compteur: '{n}/500',
       mesDemandes: 'Mes demandes', aucuneDemande: 'Aucune demande envoyée. Depuis la page d’un formulaire préparé par Dalila, « Envoyer à l’AFI » la dépose ici quand vous êtes connecté.', envoyee: 'Envoyée', consultee: 'Consultée par l’AFI', depotNonOfficiel: 'Ce n’est pas le dépôt officiel : déposez aussi le formulaire signé à l’AFI.',
+      utile: 'Réponse utile', pasUtile: 'Réponse pas utile', merciAvis: 'Merci pour votre avis.', avisRetire: 'Avis retiré.',
+      avisQuestion: 'Qu’est-ce qui n’allait pas ?', avisCommentaire: 'Commentaire (facultatif)', avisEnvoyer: 'Envoyer',
+      raisons: {pas_compris: 'Pas compris ma question', information_fausse: 'Information fausse', incomplete: 'Incomplète', autre: 'Autre'},
       carteEnvoyer: 'Envoyer mes réponses', carteVide: 'Répondez à au moins une question.', carteTrop: 'Réponses trop longues ({n}/500 caractères) : raccourcissez-les.',
       erreurs: {trop_de_messages: 'Trop de messages en peu de temps. Réessayez dans quelques minutes.', delai_depasse: 'La réponse a pris trop de temps. Réessayez.',
         modele_indisponible: 'Dalila est momentanément indisponible. Réessayez plus tard.', identifiants_invalides: 'E-mail ou mot de passe incorrect.',
@@ -44,6 +47,9 @@
       compteCree: 'Account created. Your conversations from this browser are now in your account.', bienvenueCompte: 'You are signed in.',
       formulaire: 'Open the pre-filled form', etude: 'Open my project study (PDF)', compteur: '{n}/500',
       mesDemandes: 'My applications', aucuneDemande: 'No application sent yet. From a form page prepared by Dalila, “Send to AFI” files it here when you are signed in.', envoyee: 'Sent', consultee: 'Viewed by AFI', depotNonOfficiel: 'This is not the official filing: also hand the signed form to AFI.',
+      utile: 'Helpful answer', pasUtile: 'Not helpful', merciAvis: 'Thank you for your feedback.', avisRetire: 'Feedback removed.',
+      avisQuestion: 'What went wrong?', avisCommentaire: 'Comment (optional)', avisEnvoyer: 'Send',
+      raisons: {pas_compris: 'Did not understand me', information_fausse: 'Wrong information', incomplete: 'Incomplete', autre: 'Other'},
       carteEnvoyer: 'Send my answers', carteVide: 'Answer at least one question.', carteTrop: 'Answers too long ({n}/500 characters): please shorten them.',
       erreurs: {trop_de_messages: 'Too many messages. Try again in a few minutes.', delai_depasse: 'The answer took too long. Try again.',
         modele_indisponible: 'Dalila is temporarily unavailable. Try again later.', identifiants_invalides: 'Wrong e-mail or password.',
@@ -62,6 +68,9 @@
       compteCree: 'تم إنشاء الحساب. محادثاتك في هذا المتصفح أصبحت في حسابك.', bienvenueCompte: 'تم تسجيل دخولك.',
       formulaire: 'فتح الاستمارة المعبأة مسبقاً', etude: 'فتح دراسة مشروعي (PDF)', compteur: '{n}/500',
       mesDemandes: 'مطالبي', aucuneDemande: 'لم تُرسل أي مطلب بعد. من صفحة استمارة أعدّتها دليلة، يودع زر « إرسال إلى الوكالة » المطلب هنا عندما تكون متصلاً.', envoyee: 'مُرسل', consultee: 'اطّلعت عليه الوكالة', depotNonOfficiel: 'هذا ليس الإيداع الرسمي: أودع أيضاً الاستمارة الممضاة لدى الوكالة.',
+      utile: 'إجابة مفيدة', pasUtile: 'إجابة غير مفيدة', merciAvis: 'شكراً على رأيك.', avisRetire: 'تم سحب الرأي.',
+      avisQuestion: 'ما الذي لم يكن مناسباً؟', avisCommentaire: 'تعليق (اختياري)', avisEnvoyer: 'إرسال',
+      raisons: {pas_compris: 'لم تفهم سؤالي', information_fausse: 'معلومة خاطئة', incomplete: 'غير كاملة', autre: 'أخرى'},
       carteEnvoyer: 'إرسال إجاباتي', carteVide: 'أجب عن سؤال واحد على الأقل.', carteTrop: 'الإجابات طويلة ({n}/500 حرف): يرجى اختصارها.',
       erreurs: {trop_de_messages: 'رسائل كثيرة في وقت قصير. أعد المحاولة بعد دقائق.', delai_depasse: 'استغرقت الإجابة وقتاً طويلاً. أعد المحاولة.',
         modele_indisponible: 'دليلة غير متاحة حالياً. أعد المحاولة لاحقاً.', identifiants_invalides: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
@@ -103,7 +112,9 @@
   };
   /* Icônes (traits simples, couleur du texte) */
   const TRACES = {plus: 'M12 5v14M5 12h14', liste: 'M4 6h16M4 12h16M4 18h10', personne: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
-    fermer: 'M6 6l12 12M18 6L6 18', corbeille: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', bulle: 'M4 5h16v11H9l-5 4z', pdf: 'M6 3h9l4 4v14H6zM14 3v5h5'};
+    fermer: 'M6 6l12 12M18 6L6 18', corbeille: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', bulle: 'M4 5h16v11H9l-5 4z', pdf: 'M6 3h9l4 4v14H6zM14 3v5h5',
+    pouce: 'M7 10.5v9H4.5v-9zM7 10.5l4-7c1.4 0 2.3 1.2 2 2.5l-.8 3.5h5.3a2 2 0 0 1 2 2.3l-1.2 6.5a2 2 0 0 1-2 1.7H7',
+    pouce_bas: 'M7 13.5v-9H4.5v9zM7 13.5l4 7c1.4 0 2.3-1.2 2-2.5l-.8-3.5h5.3a2 2 0 0 0 2-2.3l-1.2-6.5a2 2 0 0 0-2-1.7H7'};
   const icone = (nom, taille = 20) => {
     const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
     for (const [k, v] of Object.entries({width: taille, height: taille, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2',
@@ -255,6 +266,50 @@
     if (etat.vue !== 'chat') montrer(etat.vue);
   }
 
+  /* Avis sur une réponse (cas d'utilisation 8) : pouce levé ou baissé ; sur un pouce baissé, raison et commentaire
+     facultatifs. Recliquer sur le pouce choisi retire l'avis. Un avis négatif aide Dalila à apprendre, sous contrôle. */
+  function barreAvis(messageId, initial = {}) {
+    const raisons = T[langue()].raisons || T.fr.raisons;
+    let valeur = initial.avis ?? null;
+    const haut = el('button', {type: 'button', class: 'dalila-pouce', 'aria-label': t('utile'), title: t('utile')}, icone('pouce', 16));
+    const bas = el('button', {type: 'button', class: 'dalila-pouce', 'aria-label': t('pasUtile'), title: t('pasUtile')}, icone('pouce_bas', 16));
+    const etatAvis = el('span', {class: 'dalila-avis-etat', role: 'status'});
+    const zone = el('div', {class: 'dalila-avis-form', hidden: true});
+    const peindre = () => { haut.setAttribute('aria-pressed', String(valeur === 1)); bas.setAttribute('aria-pressed', String(valeur === -1)); };
+    const chemin = `/conversations/${encodeURIComponent(etat.conversation)}/messages/${messageId}/avis`;
+    async function poser(v, raison = null, commentaire = null) {
+      try {
+        await appel(chemin, {method: 'PUT', body: JSON.stringify({valeur: v, raison, commentaire: commentaire || null})});
+        valeur = v; etatAvis.textContent = t('merciAvis'); zone.hidden = true;
+      } catch (e) { etatAvis.textContent = erreur(e.code); }
+      peindre();
+    }
+    async function retirer() {
+      try { await appel(chemin, {method: 'DELETE'}); valeur = null; etatAvis.textContent = t('avisRetire'); zone.hidden = true; }
+      catch (e) { etatAvis.textContent = erreur(e.code); }
+      peindre();
+    }
+    let raisonChoisie = initial.avis_raison ?? null;
+    const choixRaisons = el('div', {class: 'dalila-avis-raisons', role: 'radiogroup', 'aria-label': t('avisQuestion')},
+      Object.entries(raisons).map(([k, lib]) => {
+        const b = el('button', {type: 'button', role: 'radio', 'aria-checked': String(raisonChoisie === k)}, lib);
+        b.addEventListener('click', () => { raisonChoisie = k; choixRaisons.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', String(x === b))); });
+        return b;
+      }));
+    const commentaire = el('textarea', {rows: 2, maxlength: 300, placeholder: t('avisCommentaire'), 'aria-label': t('avisCommentaire'), dir: 'auto'});
+    if (initial.avis_commentaire) commentaire.value = initial.avis_commentaire;
+    zone.append(el('p', {}, t('avisQuestion')), choixRaisons, commentaire,
+      el('button', {type: 'button', class: 'dalila-avis-envoyer', onclick: () => poser(-1, raisonChoisie, commentaire.value.trim())}, t('avisEnvoyer')));
+    haut.addEventListener('click', () => (valeur === 1 ? retirer() : poser(1)));
+    bas.addEventListener('click', () => {
+      if (valeur === -1 && zone.hidden) { retirer(); return; }
+      zone.hidden = !zone.hidden; etatAvis.textContent = '';
+      if (!zone.hidden) commentaire.focus();
+    });
+    peindre();
+    return el('div', {class: 'dalila-avis'}, el('div', {class: 'dalila-avis-boutons'}, haut, bas, etatAvis), zone);
+  }
+
   // Réponse de Dalila : la mascotte à côté de la bulle.
   const ligneDalila = message => el('div', {class: 'dalila-ligne'}, avatar('dalila-message-avatar', 30), message);
 
@@ -269,6 +324,8 @@
         el('ul', {}, extra.a_confirmer.map(p => el('li', {dir: 'auto'}, p.texte, p.note ? el('small', {}, ' — ' + p.note) : null)))));
       if (extra.sources?.length) bulle.append(el('details', {class: 'dalila-details'}, el('summary', {}, `${t('sources')} (${extra.sources.length})`),
         el('ul', {}, extra.sources.map(s => { const u = s.url && lienSur(s.url); return el('li', {dir: 'auto'}, u ? lien(u, s.titre || u) : (s.titre || ''), s.date ? el('small', {}, ' · ' + s.date) : null); }))));
+      const mid = extra.message_id ?? (role === 'dalila' && extra.role === 'dalila' ? extra.id : null);
+      if (mid && etat.conversation) bulle.append(barreAvis(mid, extra));
       fil.append(ligneDalila(bulle));
     } else {
       bulle.append(el('p', {dir: 'auto'}, texte));

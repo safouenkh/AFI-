@@ -106,3 +106,19 @@ p.dalila-erreur{padding:.5rem .7rem;border-radius:8px}
 .dalila-ligne .dalila-message{max-width:none;min-width:0}
 @media (max-width:600px){.dalila-lanceur-avatar{width:48px;height:48px;margin:0}}
 .dalila-bulle-icone{display:inline-flex}.dalila-pdf{display:inline-flex;align-items:center;gap:.25rem}
+/* Avis sur une réponse : pouces, raison et commentaire facultatifs */
+.dalila-avis{margin-top:.5rem;border-top:1px solid var(--line,#d6e1e4);padding-top:.35rem}
+.dalila-avis-boutons{display:flex;align-items:center;gap:.25rem}
+.dalila-pouce{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--muted,#4e626f);cursor:pointer}
+.dalila-pouce:hover{background:#e9f1f2;color:var(--brand,#0b4965)}
+.dalila-pouce:focus-visible{outline:2px solid var(--brand,#0b4965);outline-offset:1px}
+.dalila-pouce[aria-pressed="true"]{background:var(--brand,#0b4965);color:#fff}
+.dalila-avis-etat{font-size:.78rem;color:var(--muted,#4e626f);margin-inline-start:.35rem}
+.dalila-avis-form{margin-top:.4rem;display:grid;gap:.4rem}
+.dalila-avis-form[hidden]{display:none}
+.dalila-avis-form p{margin:0;font-size:.82rem;font-weight:700}
+.dalila-avis-raisons{display:flex;flex-wrap:wrap;gap:.3rem}
+.dalila-avis-raisons button{border:1px solid var(--line,#d6e1e4);background:#fff;border-radius:999px;padding:.25rem .65rem;font-size:.8rem;cursor:pointer;color:inherit}
+.dalila-avis-raisons button[aria-checked="true"]{border-color:var(--brand,#0b4965);background:var(--brand,#0b4965);color:#fff}
+.dalila-avis-form textarea{font:inherit;font-size:.85rem;border:1px solid var(--line,#d6e1e4);border-radius:8px;padding:.4rem .55rem;resize:vertical}
+.dalila-avis-envoyer{justify-self:start;border:0;border-radius:8px;background:var(--brand,#0b4965);color:#fff;font-weight:700;padding:.4rem .9rem;cursor:pointer}
