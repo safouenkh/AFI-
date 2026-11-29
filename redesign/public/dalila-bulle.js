@@ -26,6 +26,8 @@
       compteCree: 'Compte créé. Vos conversations de ce navigateur sont dans votre compte.', bienvenueCompte: 'Vous êtes connecté.',
       formulaire: 'Ouvrir le formulaire prérempli', etude: 'Ouvrir l’étude de mon projet (PDF)', compteur: '{n}/500',
       mesDemandes: 'Mes demandes', aucuneDemande: 'Aucune demande envoyée. Depuis la page d’un formulaire préparé par Dalila, « Envoyer à l’AFI » la dépose ici quand vous êtes connecté.', envoyee: 'Envoyée', consultee: 'Consultée par l’AFI', depotNonOfficiel: 'Ce n’est pas le dépôt officiel : déposez aussi le formulaire signé à l’AFI.',
+      memoireTitre: 'Ce que Dalila retient de moi', memoireNote: 'Texte exact relu par Dalila au début d’une nouvelle conversation. Supprimer une conversation la retire de ce résumé.', memoireVide: 'Rien pour l’instant : vos prochaines conversations apparaîtront ici.',
+      nouvelAccord: 'Nouvelles conditions', nouvelAccordNote: 'Dalila peut maintenant se souvenir de vos conversations précédentes. Elle ne le fait qu’après votre accord :', accepterAccord: 'J’accepte',
       utile: 'Réponse utile', pasUtile: 'Réponse pas utile', merciAvis: 'Merci pour votre avis.', avisRetire: 'Avis retiré.',
       avisQuestion: 'Qu’est-ce qui n’allait pas ?', avisCommentaire: 'Commentaire (facultatif)', avisEnvoyer: 'Envoyer',
       raisons: {pas_compris: 'Pas compris ma question', information_fausse: 'Information fausse', incomplete: 'Incomplète', autre: 'Autre'},
@@ -47,6 +49,8 @@
       compteCree: 'Account created. Your conversations from this browser are now in your account.', bienvenueCompte: 'You are signed in.',
       formulaire: 'Open the pre-filled form', etude: 'Open my project study (PDF)', compteur: '{n}/500',
       mesDemandes: 'My applications', aucuneDemande: 'No application sent yet. From a form page prepared by Dalila, “Send to AFI” files it here when you are signed in.', envoyee: 'Sent', consultee: 'Viewed by AFI', depotNonOfficiel: 'This is not the official filing: also hand the signed form to AFI.',
+      memoireTitre: 'What Dalila remembers about me', memoireNote: 'Exact text Dalila rereads at the start of a new conversation (written in French). Deleting a conversation removes it from this summary.', memoireVide: 'Nothing yet: your next conversations will appear here.',
+      nouvelAccord: 'New conditions', nouvelAccordNote: 'Dalila can now remember your previous conversations. She only does so after you agree:', accepterAccord: 'I agree',
       utile: 'Helpful answer', pasUtile: 'Not helpful', merciAvis: 'Thank you for your feedback.', avisRetire: 'Feedback removed.',
       avisQuestion: 'What went wrong?', avisCommentaire: 'Comment (optional)', avisEnvoyer: 'Send',
       raisons: {pas_compris: 'Did not understand me', information_fausse: 'Wrong information', incomplete: 'Incomplete', autre: 'Other'},
@@ -68,6 +72,8 @@
       compteCree: 'تم إنشاء الحساب. محادثاتك في هذا المتصفح أصبحت في حسابك.', bienvenueCompte: 'تم تسجيل دخولك.',
       formulaire: 'فتح الاستمارة المعبأة مسبقاً', etude: 'فتح دراسة مشروعي (PDF)', compteur: '{n}/500',
       mesDemandes: 'مطالبي', aucuneDemande: 'لم تُرسل أي مطلب بعد. من صفحة استمارة أعدّتها دليلة، يودع زر « إرسال إلى الوكالة » المطلب هنا عندما تكون متصلاً.', envoyee: 'مُرسل', consultee: 'اطّلعت عليه الوكالة', depotNonOfficiel: 'هذا ليس الإيداع الرسمي: أودع أيضاً الاستمارة الممضاة لدى الوكالة.',
+      memoireTitre: 'ما تتذكّره دليلة عنّي', memoireNote: 'النص نفسه الذي تعيد دليلة قراءته في بداية كل محادثة جديدة (مكتوب بالفرنسية). حذف محادثة يزيلها من هذا الملخص.', memoireVide: 'لا شيء حالياً: ستظهر محادثاتك القادمة هنا.',
+      nouvelAccord: 'شروط جديدة', nouvelAccordNote: 'يمكن لدليلة الآن أن تتذكّر محادثاتك السابقة، ولا تفعل ذلك إلا بعد موافقتك:', accepterAccord: 'أوافق',
       utile: 'إجابة مفيدة', pasUtile: 'إجابة غير مفيدة', merciAvis: 'شكراً على رأيك.', avisRetire: 'تم سحب الرأي.',
       avisQuestion: 'ما الذي لم يكن مناسباً؟', avisCommentaire: 'تعليق (اختياري)', avisEnvoyer: 'إرسال',
       raisons: {pas_compris: 'لم تفهم سؤالي', information_fausse: 'معلومة خاطئة', incomplete: 'غير كاملة', autre: 'أخرى'},
@@ -438,6 +444,29 @@
             el('small', {}, new Date(d.envoyee_le).toLocaleString(langue() === 'ar' ? 'ar-TN' : langue() === 'en' ? 'en-GB' : 'fr-FR', {dateStyle: 'medium', timeStyle: 'short'})))))));
         bloc.append(el('p', {class: 'dalila-note'}, t('depotNonOfficiel')));
       } catch (e) { bloc.append(el('p', {class: 'dalila-erreur', role: 'alert'}, erreur(e.code))); }
+      // Compte créé avant la mémoire : elle n'est utilisée qu'après acceptation du nouveau texte
+      if (!etat.compte.accord_a_jour && etat.accord) {
+        const msg = el('p', {class: 'dalila-erreur', role: 'alert', hidden: true});
+        zone.append(el('section', {class: 'dalila-demandes', 'aria-labelledby': 'dalila-nouvel-accord'},
+          el('h3', {id: 'dalila-nouvel-accord'}, t('nouvelAccord')), el('p', {class: 'dalila-note'}, t('nouvelAccordNote')),
+          el('p', {dir: 'auto'}, etat.accord.textes?.[langue()] || etat.accord.textes?.fr || ''), msg,
+          el('button', {type: 'button', class: 'dalila-bouton', onclick: async () => {
+            try {
+              const r = await appel('/accord', {method: 'POST', body: JSON.stringify({accord_version: etat.accord.version})});
+              etat.compte = r.compte; montrer('compte');
+            } catch (e) { msg.textContent = erreur(e.code); msg.hidden = false; }
+          }}, t('accepterAccord'))));
+      }
+      // « Ce que Dalila retient de moi » : le texte exact joint au modèle (affiché comme texte, jamais comme HTML)
+      if (etat.compte.memoire) {
+        const souvenir = el('section', {class: 'dalila-demandes', 'aria-labelledby': 'dalila-memoire-titre'},
+          el('h3', {id: 'dalila-memoire-titre'}, t('memoireTitre')), el('p', {class: 'dalila-note'}, t('memoireNote')));
+        zone.append(souvenir);
+        try {
+          const r = await appel('/memoire', {method: 'GET'});
+          souvenir.append(r.memoire ? el('pre', {class: 'dalila-memoire', dir: 'auto'}, r.memoire) : el('p', {class: 'dalila-vide'}, t('memoireVide')));
+        } catch (e) { souvenir.append(el('p', {class: 'dalila-erreur', role: 'alert'}, erreur(e.code))); }
+      }
       return;
     }
     let mode = 'connexion';

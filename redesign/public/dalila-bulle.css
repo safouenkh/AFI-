@@ -122,3 +122,4 @@ p.dalila-erreur{padding:.5rem .7rem;border-radius:8px}
 .dalila-avis-raisons button[aria-checked="true"]{border-color:var(--brand,#0b4965);background:var(--brand,#0b4965);color:#fff}
 .dalila-avis-form textarea{font:inherit;font-size:.85rem;border:1px solid var(--line,#d6e1e4);border-radius:8px;padding:.4rem .55rem;resize:vertical}
 .dalila-avis-envoyer{justify-self:start;border:0;border-radius:8px;background:var(--brand,#0b4965);color:#fff;font-weight:700;padding:.4rem .9rem;cursor:pointer}
+.dalila-memoire{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.8rem;line-height:1.45;background:var(--surface,#f4f8f9);border:1px solid var(--line,#d6e1e4);border-radius:8px;padding:.6rem .7rem;margin:.5rem 0 0;max-height:16rem;overflow:auto}
