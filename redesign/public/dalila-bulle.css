@@ -70,6 +70,13 @@ p.dalila-erreur{padding:.5rem .7rem;border-radius:8px}
   .dalila-lanceur-texte{display:none}.dalila-lanceur{width:56px;height:56px;padding:0;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.dalila-points i{animation:none}.dalila-lanceur{transition:none}}
+/* Mes demandes */
+.dalila-demandes{margin-top:1.25rem;border-top:1px solid var(--line,#d6e1e4);padding-top:.9rem}
+.dalila-demande{display:block;padding:.6rem .75rem}
+.dalila-demande p{margin:.2rem 0}
+.dalila-demande small{color:var(--muted,#4e626f)}
+.dalila-etat{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:.1rem .55rem;background:#fff4dc;color:#7a4f00}
+.dalila-etat.vu{background:#e6f4ea;color:#1d6b35}
 /* Carte de questions (boutons de choix ou champs libres) */
 .dalila-carte{margin-top:.6rem}
 .dalila-carte fieldset{border:0;margin:0;padding:0;min-width:0}

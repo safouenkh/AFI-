@@ -25,6 +25,7 @@
       visiteur: 'Sans compte, vos conversations sont gardées {j} jours sur ce navigateur. Avec un compte, vous les retrouvez partout, jusqu’à ce que vous les supprimiez.',
       compteCree: 'Compte créé. Vos conversations de ce navigateur sont dans votre compte.', bienvenueCompte: 'Vous êtes connecté.',
       formulaire: 'Ouvrir le formulaire prérempli', compteur: '{n}/500',
+      mesDemandes: 'Mes demandes', aucuneDemande: 'Aucune demande envoyée. Depuis la page d’un formulaire préparé par Dalila, « Envoyer à l’AFI » la dépose ici quand vous êtes connecté.', envoyee: 'Envoyée', consultee: 'Consultée par l’AFI', depotNonOfficiel: 'Ce n’est pas le dépôt officiel : déposez aussi le formulaire signé à l’AFI.',
       carteEnvoyer: 'Envoyer mes réponses', carteVide: 'Répondez à au moins une question.', carteTrop: 'Réponses trop longues ({n}/500 caractères) : raccourcissez-les.',
       erreurs: {trop_de_messages: 'Trop de messages en peu de temps. Réessayez dans quelques minutes.', delai_depasse: 'La réponse a pris trop de temps. Réessayez.',
         modele_indisponible: 'Dalila est momentanément indisponible. Réessayez plus tard.', identifiants_invalides: 'E-mail ou mot de passe incorrect.',
@@ -42,6 +43,7 @@
       visiteur: 'Without an account, your conversations are kept for {j} days in this browser. With an account, you find them everywhere until you delete them.',
       compteCree: 'Account created. Your conversations from this browser are now in your account.', bienvenueCompte: 'You are signed in.',
       formulaire: 'Open the pre-filled form', compteur: '{n}/500',
+      mesDemandes: 'My applications', aucuneDemande: 'No application sent yet. From a form page prepared by Dalila, “Send to AFI” files it here when you are signed in.', envoyee: 'Sent', consultee: 'Viewed by AFI', depotNonOfficiel: 'This is not the official filing: also hand the signed form to AFI.',
       carteEnvoyer: 'Send my answers', carteVide: 'Answer at least one question.', carteTrop: 'Answers too long ({n}/500 characters): please shorten them.',
       erreurs: {trop_de_messages: 'Too many messages. Try again in a few minutes.', delai_depasse: 'The answer took too long. Try again.',
         modele_indisponible: 'Dalila is temporarily unavailable. Try again later.', identifiants_invalides: 'Wrong e-mail or password.',
@@ -59,6 +61,7 @@
       visiteur: 'بدون حساب، تُحفظ محادثاتك {j} يوماً في هذا المتصفح. مع حساب، تجدها في كل مكان إلى أن تحذفها.',
       compteCree: 'تم إنشاء الحساب. محادثاتك في هذا المتصفح أصبحت في حسابك.', bienvenueCompte: 'تم تسجيل دخولك.',
       formulaire: 'فتح الاستمارة المعبأة مسبقاً', compteur: '{n}/500',
+      mesDemandes: 'مطالبي', aucuneDemande: 'لم تُرسل أي مطلب بعد. من صفحة استمارة أعدّتها دليلة، يودع زر « إرسال إلى الوكالة » المطلب هنا عندما تكون متصلاً.', envoyee: 'مُرسل', consultee: 'اطّلعت عليه الوكالة', depotNonOfficiel: 'هذا ليس الإيداع الرسمي: أودع أيضاً الاستمارة الممضاة لدى الوكالة.',
       carteEnvoyer: 'إرسال إجاباتي', carteVide: 'أجب عن سؤال واحد على الأقل.', carteTrop: 'الإجابات طويلة ({n}/500 حرف): يرجى اختصارها.',
       erreurs: {trop_de_messages: 'رسائل كثيرة في وقت قصير. أعد المحاولة بعد دقائق.', delai_depasse: 'استغرقت الإجابة وقتاً طويلاً. أعد المحاولة.',
         modele_indisponible: 'دليلة غير متاحة حالياً. أعد المحاولة لاحقاً.', identifiants_invalides: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
@@ -364,6 +367,20 @@
         el('button', {type: 'button', class: 'dalila-bouton secondaire', onclick: async () => {
           try { await appel('/deconnexion', {method: 'POST'}); } finally { etat.compte = null; etat.conversation = null; nouvelle(); }
         }}, t('deconnexion')));
+      // Mes demandes : formulaires envoyés depuis la page formulaire en étant connecté (référence, démarche, état)
+      const bloc = el('section', {class: 'dalila-demandes', 'aria-labelledby': 'dalila-mes-demandes'}, el('h3', {id: 'dalila-mes-demandes'}, t('mesDemandes')));
+      zone.append(bloc);
+      try {
+        const r = await appel('/demandes', {method: 'GET'});
+        if (!r.demandes.length) bloc.append(el('p', {class: 'dalila-vide'}, t('aucuneDemande')));
+        else bloc.append(el('ul', {class: 'dalila-liste'}, r.demandes.map(d => el('li', {class: 'dalila-demande'},
+          el('div', {},
+            el('strong', {dir: 'ltr'}, d.reference), ' ',
+            el('span', {class: `dalila-etat ${d.consultee ? 'vu' : ''}`}, d.consultee ? t('consultee') : t('envoyee')),
+            el('p', {dir: 'auto'}, d.service || '', d.parcours ? el('small', {}, ' · ' + d.parcours) : null),
+            el('small', {}, new Date(d.envoyee_le).toLocaleString(langue() === 'ar' ? 'ar-TN' : langue() === 'en' ? 'en-GB' : 'fr-FR', {dateStyle: 'medium', timeStyle: 'short'})))))));
+        bloc.append(el('p', {class: 'dalila-note'}, t('depotNonOfficiel')));
+      } catch (e) { bloc.append(el('p', {class: 'dalila-erreur', role: 'alert'}, erreur(e.code))); }
       return;
     }
     let mode = 'connexion';
