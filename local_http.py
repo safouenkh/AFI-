@@ -60,6 +60,7 @@ class SecureMixin:
     server_version = 'AFI-local'
     sys_version = ''
     csp = "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    frame_options = 'DENY'          # None only for a page whose CSP frame-ancestors names its allowed parents
     permissions_policy = 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
 
     def parse_request(self):
@@ -85,7 +86,8 @@ class SecureMixin:
             self.send_header('Cache-Control', 'no-store')
         self.send_header('Content-Security-Policy', self.csp)
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('X-Frame-Options', 'DENY')
+        if self.frame_options:
+            self.send_header('X-Frame-Options', self.frame_options)
         self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
         self.send_header('Cross-Origin-Resource-Policy', 'same-origin')

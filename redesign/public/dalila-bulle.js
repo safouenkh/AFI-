@@ -10,6 +10,10 @@
   if (!meta || !/^https?:\/\//.test(meta.content)) return;
   const API = meta.content.replace(/\/+$/, '');
   const ORIGINE_API = new URL(API).origin;
+  // Carte interactive des lots (la même que le site), pilotée par Dalila à côté de la conversation
+  const metaCarte = document.querySelector('meta[name="carte-afi"]');
+  const CARTE_URL = metaCarte && /^https?:\/\//.test(metaCarte.content) ? metaCarte.content : null;
+  const ORIGINE_CARTE = CARTE_URL ? new URL(CARTE_URL).origin : null;
   // Mascotte (tête et épaules), servie par l'API de Dalila : fichier de l'AFI, jamais dans Git.
   const AVATAR = ORIGINE_API + '/afi/dalila-avatar.png';
 
@@ -28,6 +32,8 @@
       mesDemandes: 'Mes demandes', aucuneDemande: 'Aucune demande envoyée. Depuis la page d’un formulaire préparé par Dalila, « Envoyer à l’AFI » la dépose ici quand vous êtes connecté.', envoyee: 'Envoyée', consultee: 'Consultée par l’AFI', depotNonOfficiel: 'Ce n’est pas le dépôt officiel : déposez aussi le formulaire signé à l’AFI.',
       memoireTitre: 'Ce que Dalila retient de moi', memoireNote: 'Texte exact relu par Dalila au début d’une nouvelle conversation. Supprimer une conversation la retire de ce résumé.', memoireVide: 'Rien pour l’instant : vos prochaines conversations apparaîtront ici.',
       nouvelAccord: 'Nouvelles conditions', nouvelAccordNote: 'Dalila peut maintenant se souvenir de vos conversations précédentes. Elle ne le fait qu’après votre accord :', accepterAccord: 'J’accepte',
+      carteTitre: 'Carte des lots AFI', carteNote: 'La carte du site, placée par Dalila sur les lots dont vous parlez.', carteVoir: 'Voir sur la carte', carteFermer: 'Fermer la carte', carteGrand: 'Ouvrir la carte en grand',
+      carteZoneAbsente: 'Cette zone n’apparaît pas sur la carte publique.', carteLotAbsent: 'Ce lot n’est pas dessiné sur la carte : sa zone est affichée.',
       utile: 'Réponse utile', pasUtile: 'Réponse pas utile', merciAvis: 'Merci pour votre avis.', avisRetire: 'Avis retiré.',
       avisQuestion: 'Qu’est-ce qui n’allait pas ?', avisCommentaire: 'Commentaire (facultatif)', avisEnvoyer: 'Envoyer',
       raisons: {pas_compris: 'Pas compris ma question', information_fausse: 'Information fausse', incomplete: 'Incomplète', autre: 'Autre'},
@@ -51,6 +57,8 @@
       mesDemandes: 'My applications', aucuneDemande: 'No application sent yet. From a form page prepared by Dalila, “Send to AFI” files it here when you are signed in.', envoyee: 'Sent', consultee: 'Viewed by AFI', depotNonOfficiel: 'This is not the official filing: also hand the signed form to AFI.',
       memoireTitre: 'What Dalila remembers about me', memoireNote: 'Exact text Dalila rereads at the start of a new conversation (written in French). Deleting a conversation removes it from this summary.', memoireVide: 'Nothing yet: your next conversations will appear here.',
       nouvelAccord: 'New conditions', nouvelAccordNote: 'Dalila can now remember your previous conversations. She only does so after you agree:', accepterAccord: 'I agree',
+      carteTitre: 'AFI plot map', carteNote: 'The site map, placed by Dalila on the plots you are talking about.', carteVoir: 'Show on the map', carteFermer: 'Close the map', carteGrand: 'Open the full map',
+      carteZoneAbsente: 'This zone is not on the public map.', carteLotAbsent: 'This plot is not drawn on the map: its zone is shown.',
       utile: 'Helpful answer', pasUtile: 'Not helpful', merciAvis: 'Thank you for your feedback.', avisRetire: 'Feedback removed.',
       avisQuestion: 'What went wrong?', avisCommentaire: 'Comment (optional)', avisEnvoyer: 'Send',
       raisons: {pas_compris: 'Did not understand me', information_fausse: 'Wrong information', incomplete: 'Incomplete', autre: 'Other'},
@@ -74,6 +82,8 @@
       mesDemandes: 'مطالبي', aucuneDemande: 'لم تُرسل أي مطلب بعد. من صفحة استمارة أعدّتها دليلة، يودع زر « إرسال إلى الوكالة » المطلب هنا عندما تكون متصلاً.', envoyee: 'مُرسل', consultee: 'اطّلعت عليه الوكالة', depotNonOfficiel: 'هذا ليس الإيداع الرسمي: أودع أيضاً الاستمارة الممضاة لدى الوكالة.',
       memoireTitre: 'ما تتذكّره دليلة عنّي', memoireNote: 'النص نفسه الذي تعيد دليلة قراءته في بداية كل محادثة جديدة (مكتوب بالفرنسية). حذف محادثة يزيلها من هذا الملخص.', memoireVide: 'لا شيء حالياً: ستظهر محادثاتك القادمة هنا.',
       nouvelAccord: 'شروط جديدة', nouvelAccordNote: 'يمكن لدليلة الآن أن تتذكّر محادثاتك السابقة، ولا تفعل ذلك إلا بعد موافقتك:', accepterAccord: 'أوافق',
+      carteTitre: 'خريطة مقاسم الوكالة', carteNote: 'خريطة الموقع، تضعها دليلة على المقاسم التي تتحدث عنها.', carteVoir: 'عرض على الخريطة', carteFermer: 'إغلاق الخريطة', carteGrand: 'فتح الخريطة كاملة',
+      carteZoneAbsente: 'هذه المنطقة غير ظاهرة على الخريطة العمومية.', carteLotAbsent: 'هذا المقسم غير مرسوم على الخريطة: تظهر منطقته.',
       utile: 'إجابة مفيدة', pasUtile: 'إجابة غير مفيدة', merciAvis: 'شكراً على رأيك.', avisRetire: 'تم سحب الرأي.',
       avisQuestion: 'ما الذي لم يكن مناسباً؟', avisCommentaire: 'تعليق (اختياري)', avisEnvoyer: 'إرسال',
       raisons: {pas_compris: 'لم تفهم سؤالي', information_fausse: 'معلومة خاطئة', incomplete: 'غير كاملة', autre: 'أخرى'},
@@ -120,7 +130,8 @@
   const TRACES = {plus: 'M12 5v14M5 12h14', liste: 'M4 6h16M4 12h16M4 18h10', personne: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
     fermer: 'M6 6l12 12M18 6L6 18', corbeille: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', bulle: 'M4 5h16v11H9l-5 4z', pdf: 'M6 3h9l4 4v14H6zM14 3v5h5',
     pouce: 'M7 10.5v9H4.5v-9zM7 10.5l4-7c1.4 0 2.3 1.2 2 2.5l-.8 3.5h5.3a2 2 0 0 1 2 2.3l-1.2 6.5a2 2 0 0 1-2 1.7H7',
-    pouce_bas: 'M7 13.5v-9H4.5v9zM7 13.5l4 7c1.4 0 2.3-1.2 2-2.5l-.8-3.5h5.3a2 2 0 0 0 2-2.3l-1.2-6.5a2 2 0 0 0-2-1.7H7'};
+    pouce_bas: 'M7 13.5v-9H4.5v9zM7 13.5l4 7c1.4 0 2.3-1.2 2-2.5l-.8-3.5h5.3a2 2 0 0 0 2-2.3l-1.2-6.5a2 2 0 0 0-2-1.7H7',
+    carte: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14', plein: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'};
   const icone = (nom, taille = 20) => {
     const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
     for (const [k, v] of Object.entries({width: taille, height: taille, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2',
@@ -316,6 +327,46 @@
     return el('div', {class: 'dalila-avis'}, el('div', {class: 'dalila-avis-boutons'}, haut, bas, etatAvis), zone);
   }
 
+  /* ---------- carte des lots à côté de la conversation ----------
+     La carte du site est chargée dans un cadre ; Dalila lui envoie un seul ordre, « montrer » une zone et des lots
+     (identifiants donnés par les outils de Dalila, jamais par le texte du modèle). La carte ne répond que son état. */
+  const carte = {panneau: null, cadre: null, etat: null, prete: false, enAttente: null};
+  function construireCarte() {
+    carte.etat = el('p', {class: 'dalila-note', role: 'status'});
+    carte.cadre = el('iframe', {src: CARTE_URL, title: t('carteTitre'), class: 'dalila-carte-cadre', referrerpolicy: 'no-referrer',
+      sandbox: 'allow-scripts allow-same-origin allow-popups'});
+    carte.panneau = el('section', {class: 'dalila-carte-panneau', 'aria-label': t('carteTitre'), hidden: true},
+      el('header', {class: 'dalila-carte-entete'},
+        el('div', {}, el('h2', {}, t('carteTitre')), el('p', {}, t('carteNote'))),
+        el('div', {class: 'dalila-actions'},
+          el('a', {class: 'dalila-icone', href: CARTE_URL, target: '_blank', rel: 'noopener noreferrer', title: t('carteGrand'), 'aria-label': t('carteGrand')}, icone('plein', 18)),
+          el('button', {type: 'button', class: 'dalila-icone', title: t('carteFermer'), 'aria-label': t('carteFermer'), onclick: () => fermerCarte()}, icone('fermer')))),
+      carte.etat, carte.cadre);
+    document.body.append(carte.panneau);
+  }
+  function envoyerOrdre(action) {
+    carte.cadre.contentWindow.postMessage({type: 'dalila-carte:montrer', zone_id: action.zone_id,
+      lot_ids: action.lot_ids || [], focus: action.focus ?? null}, ORIGINE_CARTE);
+  }
+  function montrerCarte(action) {
+    if (!CARTE_URL || !action || !Number.isInteger(action.zone_id)) return;
+    if (!carte.panneau) construireCarte();
+    carte.panneau.hidden = false; carte.etat.textContent = '';
+    document.body.classList.add('dalila-carte-ouverte');
+    if (carte.prete) envoyerOrdre(action); else carte.enAttente = action;
+  }
+  function fermerCarte() {
+    if (carte.panneau) carte.panneau.hidden = true;
+    document.body.classList.remove('dalila-carte-ouverte');
+  }
+  window.addEventListener('message', ev => {
+    if (!carte.cadre || ev.origin !== ORIGINE_CARTE || ev.source !== carte.cadre.contentWindow) return;
+    const d = ev.data;
+    if (!d || d.type !== 'dalila-carte:etat') return;
+    if (d.pret) { carte.prete = true; if (carte.enAttente) { envoyerOrdre(carte.enAttente); carte.enAttente = null; } return; }
+    if (d.ok === false) carte.etat.textContent = d.raison === 'zone_absente' ? t('carteZoneAbsente') : d.raison === 'lot_non_dessine' ? t('carteLotAbsent') : '';
+  });
+
   // Réponse de Dalila : la mascotte à côté de la bulle.
   const ligneDalila = message => el('div', {class: 'dalila-ligne'}, avatar('dalila-message-avatar', 30), message);
 
@@ -326,6 +377,7 @@
       bulle.append(bloc);
       if (questions.length) bulle.append(carteQuestions(questions));
       if (choix.length) bulle.append(el('div', {class: 'dalila-choix'}, choix.map(c => el('button', {type: 'button', onclick: () => envoyer(c)}, c))));
+      if (extra.carte && CARTE_URL) bulle.append(el('button', {type: 'button', class: 'dalila-voir-carte', onclick: () => montrerCarte(extra.carte)}, icone('carte', 16), t('carteVoir')));
       if (extra.a_confirmer?.length) bulle.append(el('details', {class: 'dalila-details dalila-confirmer'}, el('summary', {}, t('aConfirmer')),
         el('ul', {}, extra.a_confirmer.map(p => el('li', {dir: 'auto'}, p.texte, p.note ? el('small', {}, ' — ' + p.note) : null)))));
       if (extra.sources?.length) bulle.append(el('details', {class: 'dalila-details'}, el('summary', {}, `${t('sources')} (${extra.sources.length})`),
@@ -384,6 +436,7 @@
       attente.remove();
       if (r.donnees_masquees?.length) [...fil.querySelectorAll('.dalila-utilisateur')].pop()?.append(el('p', {class: 'dalila-note'}, t('masquees')));
       ajouterMessage('dalila', r.reponse, r);
+      if (r.carte) montrerCarte(r.carte);          // la carte suit la conversation, sans clic
     } catch (e) {
       attente.remove();
       fil.append(el('div', {class: 'dalila-message dalila-erreur', role: 'alert'}, erreur(e.code)));
@@ -508,6 +561,7 @@
     panneau.hidden = !ouvrir;
     bouton.setAttribute('aria-expanded', String(ouvrir));
     document.body.classList.toggle('dalila-ouverte', ouvrir);
+    if (!ouvrir) fermerCarte();
     if (ouvrir) { if (etat.vue === 'chat') saisie.focus(); } else bouton.focus();
   }
 

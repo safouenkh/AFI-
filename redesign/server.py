@@ -29,10 +29,22 @@ def dalila_origin():
 DALILA = dalila_origin()
 
 
+def carte_origin():
+    """Origin of the interactive lot map shown next to the Dalila chat (<meta name="carte-afi"> in index.html)."""
+    html = (ROOT / 'public' / 'index.html').read_text(encoding='utf-8')
+    m = re.search(r'<meta name="carte-afi" content="(https?://[A-Za-z0-9.:\[\]-]+)/', html)
+    return m.group(1) if m else ''
+
+
+CARTE = carte_origin()
+
+
 class Handler(StaticHandler):
     # img-src : la mascotte de Dalila est servie par l'API de Dalila (même origine que connect-src)
+    # frame-src : seulement la carte des lots, pilotée par la bulle (dalila-pont.js côté carte)
     csp = ("default-src 'self'; script-src 'self'; style-src 'self'; "
            f"img-src 'self' data:{(' ' + DALILA) if DALILA else ''}; "
+           f"frame-src {CARTE if CARTE else chr(39) + 'none' + chr(39)}; "
            f"connect-src 'self'{(' ' + DALILA) if DALILA else ''}; font-src 'self'; object-src 'none'; base-uri 'none'; "
            "form-action 'none'; frame-ancestors 'none'; worker-src 'none'; manifest-src 'self'")
     long_cache_prefixes = ('/animation/', '/gis-assets/_vendor/')

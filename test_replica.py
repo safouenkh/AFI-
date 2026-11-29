@@ -13,7 +13,15 @@ class Tests(unittest.TestCase):
                 try:
                     with urllib.request.urlopen('http://127.0.0.1:'+str(s.server_port)+'/') as response:
                         self.assertEqual(response.headers.get('X-Content-Type-Options'),'nosniff')
-                        self.assertIn("frame-ancestors 'none'", response.headers.get('Content-Security-Policy',''))
+                        csp = response.headers.get('Content-Security-Policy','')
+                        if handler is gis.Handler and gis.PARENTS:
+                            # La carte s'affiche à côté de la bulle Dalila : seulement dans le site déclaré, jamais « * »
+                            self.assertIn('frame-ancestors ' + ' '.join(gis.PARENTS) + ';', csp)
+                            self.assertNotIn('*', csp.split('frame-ancestors ',1)[1].split(';',1)[0])
+                            self.assertIsNone(response.headers.get('X-Frame-Options'))
+                        else:
+                            self.assertIn("frame-ancestors 'none'", csp)
+                            self.assertEqual(response.headers.get('X-Frame-Options'), 'DENY')
                         self.assertEqual(response.headers.get('Referrer-Policy'),'no-referrer')
                         if handler is gis.Handler:
                             scripts = response.headers['Content-Security-Policy'].split('script-src ',1)[1].split(';',1)[0]

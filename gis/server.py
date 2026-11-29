@@ -27,10 +27,23 @@ def dataset(name, fallback):
     return ENCODED[name]
 
 
+def dalila_parents():
+    """Origins allowed to show this map in a frame next to the Dalila chat, read from
+    <meta name="dalila-parents"> in index.html (single source, also read by dalila-pont.js). Never a wildcard."""
+    html = (ROOT / 'public' / 'index.html').read_text(encoding='utf-8')
+    m = re.search(r'<meta name="dalila-parents" content="([^"]*)"', html)
+    return [o for o in (m.group(1).split() if m else []) if re.fullmatch(r'https?://[A-Za-z0-9.:\[\]-]+', o)]
+
+
+PARENTS = dalila_parents()
+_ANCETRES = ' '.join(PARENTS) if PARENTS else "'none'"
+
+
 class Handler(StaticHandler):
     csp = ("default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline' data:; "
-           "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; "
+           f"img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors {_ANCETRES}; "
            "form-action 'none'; object-src 'none'; base-uri 'self'")
+    frame_options = None if PARENTS else 'DENY'      # CSP frame-ancestors names the allowed parents
     # The map offers a "locate me" control, so geolocation stays available to this origin only.
     permissions_policy = 'camera=(), microphone=(), geolocation=(self), payment=(), usb=()'
     long_cache_prefixes = ('/_vendor/', '/plugins/', '/bootstrap/')
