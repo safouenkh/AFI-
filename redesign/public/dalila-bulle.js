@@ -25,6 +25,7 @@
       visiteur: 'Sans compte, vos conversations sont gardées {j} jours sur ce navigateur. Avec un compte, vous les retrouvez partout, jusqu’à ce que vous les supprimiez.',
       compteCree: 'Compte créé. Vos conversations de ce navigateur sont dans votre compte.', bienvenueCompte: 'Vous êtes connecté.',
       formulaire: 'Ouvrir le formulaire prérempli', compteur: '{n}/500',
+      carteEnvoyer: 'Envoyer mes réponses', carteVide: 'Répondez à au moins une question.', carteTrop: 'Réponses trop longues ({n}/500 caractères) : raccourcissez-les.',
       erreurs: {trop_de_messages: 'Trop de messages en peu de temps. Réessayez dans quelques minutes.', delai_depasse: 'La réponse a pris trop de temps. Réessayez.',
         modele_indisponible: 'Dalila est momentanément indisponible. Réessayez plus tard.', identifiants_invalides: 'E-mail ou mot de passe incorrect.',
         email_deja_inscrit: 'Un compte existe déjà avec cet e-mail : connectez-vous.', email_invalide: 'Adresse e-mail invalide.',
@@ -41,6 +42,7 @@
       visiteur: 'Without an account, your conversations are kept for {j} days in this browser. With an account, you find them everywhere until you delete them.',
       compteCree: 'Account created. Your conversations from this browser are now in your account.', bienvenueCompte: 'You are signed in.',
       formulaire: 'Open the pre-filled form', compteur: '{n}/500',
+      carteEnvoyer: 'Send my answers', carteVide: 'Answer at least one question.', carteTrop: 'Answers too long ({n}/500 characters): please shorten them.',
       erreurs: {trop_de_messages: 'Too many messages. Try again in a few minutes.', delai_depasse: 'The answer took too long. Try again.',
         modele_indisponible: 'Dalila is temporarily unavailable. Try again later.', identifiants_invalides: 'Wrong e-mail or password.',
         email_deja_inscrit: 'An account already exists with this e-mail: sign in.', email_invalide: 'Invalid e-mail address.',
@@ -57,6 +59,7 @@
       visiteur: 'بدون حساب، تُحفظ محادثاتك {j} يوماً في هذا المتصفح. مع حساب، تجدها في كل مكان إلى أن تحذفها.',
       compteCree: 'تم إنشاء الحساب. محادثاتك في هذا المتصفح أصبحت في حسابك.', bienvenueCompte: 'تم تسجيل دخولك.',
       formulaire: 'فتح الاستمارة المعبأة مسبقاً', compteur: '{n}/500',
+      carteEnvoyer: 'إرسال إجاباتي', carteVide: 'أجب عن سؤال واحد على الأقل.', carteTrop: 'الإجابات طويلة ({n}/500 حرف): يرجى اختصارها.',
       erreurs: {trop_de_messages: 'رسائل كثيرة في وقت قصير. أعد المحاولة بعد دقائق.', delai_depasse: 'استغرقت الإجابة وقتاً طويلاً. أعد المحاولة.',
         modele_indisponible: 'دليلة غير متاحة حالياً. أعد المحاولة لاحقاً.', identifiants_invalides: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
         email_deja_inscrit: 'يوجد حساب بهذا البريد: سجّل الدخول.', email_invalide: 'بريد إلكتروني غير صالح.',
@@ -151,8 +154,57 @@
     if (dernier < texte.length) res.push(texte.slice(dernier));
     return res;
   }
+  /* Carte de questions : [[QUESTION:code|type|libellé|choix1;choix2|unité]], posée par le code de Dalila. */
+  const TYPES_QUESTION = new Set(['choix', 'choix_multiple', 'texte', 'nombre']);
+  function lireQuestion(corps) {
+    const p = corps.split('|');
+    if (p.length !== 5 || !/^[a-z][a-z0-9_]{1,29}$/.test(p[0]) || !TYPES_QUESTION.has(p[1]) || !p[2].trim()) return null;
+    const q = {code: p[0], type: p[1], libelle: p[2].trim(), choix: p[3].split(';').map(c => c.trim()).filter(Boolean), unite: p[4].trim()};
+    return (q.type.startsWith('choix') && q.choix.length < 2) ? null : q;
+  }
+  let numeroCarte = 0;
+  function carteQuestions(questions) {
+    const n = ++numeroCarte;
+    const msg = el('p', {class: 'dalila-erreur', role: 'alert', hidden: true});
+    const blocs = questions.map(q => {
+      const id = `dalila-c${n}-${q.code}`;
+      if (q.type.startsWith('choix')) {
+        const type = q.type === 'choix' ? 'radio' : 'checkbox';
+        return el('fieldset', {class: 'dalila-q'}, el('legend', {dir: 'auto'}, q.libelle),
+          el('div', {class: 'dalila-options'}, q.choix.map((c, i) => el('label', {class: 'dalila-option', dir: 'auto'},
+            el('input', {type, name: id, value: c, id: `${id}-${i}`}), el('span', {}, c)))));
+      }
+      const champ = q.type === 'nombre'
+        ? el('input', {type: 'text', id, inputmode: 'decimal', maxlength: '15', pattern: '[0-9٠-٩ .,]*', autocomplete: 'off'})
+        : el('input', {type: 'text', id, maxlength: '150', dir: 'auto', autocomplete: 'off'});
+      return el('div', {class: 'dalila-q'}, el('label', {for: id, dir: 'auto'}, q.libelle),
+        el('div', {class: 'dalila-champ'}, champ, q.unite ? el('span', {class: 'dalila-unite'}, q.unite) : null));
+    });
+    const tout = el('fieldset', {class: 'dalila-carte-tout'}, blocs, msg,
+      el('button', {type: 'submit', class: 'dalila-bouton'}, t('carteEnvoyer')));
+    const f = el('form', {class: 'dalila-carte', novalidate: true}, tout);
+    f.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const lignes = [];
+      for (const q of questions) {
+        const id = `dalila-c${n}-${q.code}`;
+        let v = '';
+        if (q.type.startsWith('choix')) v = [...f.querySelectorAll(`input[name="${id}"]:checked`)].map(i => i.value).join(', ');
+        else { v = f.querySelector(`#${id}`).value.replace(/\s+/g, ' ').trim(); if (v && q.unite) v += ' ' + q.unite; }
+        if (v) lignes.push(`• ${q.code.replace(/_/g, ' ')} : ${v}`);
+      }
+      const texte = lignes.join('\n');
+      msg.hidden = true;
+      if (!lignes.length) { msg.textContent = t('carteVide'); msg.hidden = false; return; }
+      if (texte.length > 500) { msg.textContent = t('carteTrop', {n: texte.length}); msg.hidden = false; return; }
+      envoyer(texte);
+    });
+    return f;
+  }
+
   function rendreTexte(texte) {
-    const choix = [], bloc = el('div', {class: 'dalila-texte', dir: 'auto'});
+    const choix = [], questions = [], bloc = el('div', {class: 'dalila-texte', dir: 'auto'});
+    texte = texte.replace(/\[\[QUESTION:([^\]\n]*)\]\]/g, (_, corps) => { const q = lireQuestion(corps); if (q) questions.push(q); return ''; });
     let liste = null;
     for (const ligne of texte.split('\n')) {
       const puce = ligne.match(/^\s*(?:[-*•]|\d{1,2}[.)])\s+(.*)$/);
@@ -160,7 +212,7 @@
       liste = null;
       if (ligne.trim()) bloc.append(el('p', {}, enLigne(ligne, choix)));
     }
-    return {bloc, choix};
+    return {bloc, choix, questions};
   }
 
   /* ---------- interface ---------- */
@@ -206,8 +258,9 @@
   function ajouterMessage(role, texte, extra = {}) {
     const bulle = el('div', {class: `dalila-message dalila-${role}`});
     if (role === 'dalila') {
-      const {bloc, choix} = rendreTexte(texte);
+      const {bloc, choix, questions} = rendreTexte(texte);
       bulle.append(bloc);
+      if (questions.length) bulle.append(carteQuestions(questions));
       if (choix.length) bulle.append(el('div', {class: 'dalila-choix'}, choix.map(c => el('button', {type: 'button', onclick: () => envoyer(c)}, c))));
       if (extra.a_confirmer?.length) bulle.append(el('details', {class: 'dalila-details dalila-confirmer'}, el('summary', {}, t('aConfirmer')),
         el('ul', {}, extra.a_confirmer.map(p => el('li', {dir: 'auto'}, p.texte, p.note ? el('small', {}, ' — ' + p.note) : null)))));
@@ -250,6 +303,7 @@
     if (!texte || etat.envoi) return;
     etat.envoi = true; envoyerBtn.disabled = true;
     fil.querySelectorAll('.dalila-choix button').forEach(b => { b.disabled = true; });
+    fil.querySelectorAll('.dalila-carte-tout').forEach(f => { f.disabled = true; });   // une carte ne sert qu'une fois
     ajouterMessage('utilisateur', texte);
     saisie.value = ''; compteur.textContent = t('compteur', {n: 0}); ajuster();
     const attente = ligneDalila(el('div', {class: 'dalila-message dalila-dalila dalila-attente', role: 'status'},

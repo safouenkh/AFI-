@@ -21,6 +21,7 @@
 .dalila-dalila{align-self:flex-start;background:#fff;border:1px solid var(--line,#d6e1e4);border-end-start-radius:4px}
 .dalila-utilisateur{align-self:flex-end;background:var(--brand,#0b4965);color:#fff;border-end-end-radius:4px}
 .dalila-utilisateur .dalila-note{color:#fff;opacity:.9}
+.dalila-utilisateur p{white-space:pre-line}   /* réponses d'une carte : une ligne par question */
 .dalila-erreur{align-self:stretch;max-width:none;background:#fdecee;color:var(--red,#ae2632);border:1px solid #f3c6cc}
 p.dalila-erreur{padding:.5rem .7rem;border-radius:8px}
 .dalila-note{font-size:.8rem;color:var(--muted,#4e626f);margin:.35rem 0 0}
@@ -69,6 +70,25 @@ p.dalila-erreur{padding:.5rem .7rem;border-radius:8px}
   .dalila-lanceur-texte{display:none}.dalila-lanceur{width:56px;height:56px;padding:0;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.dalila-points i{animation:none}.dalila-lanceur{transition:none}}
+/* Carte de questions (boutons de choix ou champs libres) */
+.dalila-carte{margin-top:.6rem}
+.dalila-carte fieldset{border:0;margin:0;padding:0;min-width:0}
+.dalila-carte-tout{display:grid;gap:.75rem}
+.dalila-carte-tout:disabled{opacity:.6}
+.dalila-q{display:grid;gap:.35rem}
+.dalila-q legend,.dalila-q>label{font-weight:700;font-size:.88rem;padding:0;margin-bottom:.1rem}
+.dalila-options{display:flex;flex-wrap:wrap;gap:.35rem}
+.dalila-option{position:relative;display:inline-flex}
+.dalila-option input{position:absolute;opacity:0;width:1px;height:1px}
+.dalila-option span{display:inline-block;border:1px solid var(--brand,#0b4965);border-radius:999px;padding:.35rem .8rem;color:var(--brand,#0b4965);font-weight:700;font-size:.85rem;cursor:pointer;background:#fff}
+.dalila-option input:checked+span{background:var(--brand,#0b4965);color:#fff}
+.dalila-option input:focus-visible+span{outline:3px solid #ac420f;outline-offset:2px}
+.dalila-option:hover input:not(:checked):not(:disabled)+span{background:#e9f1f2}
+.dalila-champ{display:flex;align-items:center;gap:.4rem}
+.dalila-champ input{flex:1;min-width:0;min-height:40px;padding:.45rem .65rem;border:1px solid var(--line,#d6e1e4);border-radius:8px;font:inherit;color:inherit}
+.dalila-champ input:focus{outline:3px solid #ac420f;outline-offset:1px}
+.dalila-unite{color:var(--muted,#4e626f);font-size:.85rem;flex:none}
+.dalila-carte .dalila-bouton{margin-top:.1rem;justify-self:start;min-height:42px}
 /* Mascotte de Dalila (avatar rond, fond blanc : l'image a des bords transparents) */
 .dalila-mascotte{flex:none;display:block;border-radius:50%;background:#fff;object-fit:cover;object-position:50% 20%}
 .dalila-mascotte-repli{display:grid;place-items:center;color:var(--deep,#07354c);font-weight:700}
