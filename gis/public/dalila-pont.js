@@ -6,19 +6,35 @@
  *   que ferait un visiteur : le bouton de la zone (mêmes fonctions de map-app.js), puis le lot ouvert et centré.
  * - Réponse à la bulle : la carte est prête, ou l'ordre n'a pas pu être suivi (zone absente de la carte, lot non
  *   dessiné). Aucune donnée n'est renvoyée, seulement l'état.
+ * - Carte ouverte en grand (bouton « agrandir » de la bulle, nouvel onglet) : le même ordre arrive dans l'ancre de
+ *   l'adresse, `#dalila=zone=…&lots=…&focus=…` (jamais envoyée au serveur). Il ne fait que montrer des lots : un
+ *   lien venu d'ailleurs ne peut rien faire de plus qu'un visiteur qui clique.
  */
 (function () {
   'use strict';
-  if (window.parent === window) return;                       // carte ouverte seule : rien à faire
+  const entier = (x) => Number.isInteger(x) && x > 0 && x < 1e12;
+  const seule = window.parent === window;
   const meta = document.querySelector('meta[name="dalila-parents"]');
   const PARENTS = (meta ? meta.content : '').split(/\s+/).filter(o => /^https?:\/\/[A-Za-z0-9.:\[\]-]+$/.test(o));
-  if (!PARENTS.length) return;
+  if (!seule && !PARENTS.length) return;
   let parent = null;                                          // origine du premier ordre accepté
 
   const repondre = (etat) => {
+    if (seule) return;
     for (const o of parent ? [parent] : PARENTS) window.parent.postMessage(Object.assign({type: 'dalila-carte:etat'}, etat), o);
   };
-  const entier = (x) => Number.isInteger(x) && x > 0 && x < 1e12;
+
+  // Ordre lu dans l'ancre `#dalila=zone=931899&lots=7079,7080&focus=7079` (carte ouverte en grand)
+  function ordreDeLAncre() {
+    const m = /^#dalila=(.+)$/.exec(location.hash || '');
+    if (!m) return null;
+    const p = new URLSearchParams(decodeURIComponent(m[1]));
+    const nombre = (s) => (/^\d{1,11}$/.test(s || '') ? Number(s) : null);
+    const zone = nombre(p.get('zone'));
+    if (!entier(zone)) return null;
+    const lots = (p.get('lots') || '').split(',').map(nombre).filter(entier).slice(0, 10);
+    return {zone_id: zone, lot_ids: lots, focus: nombre(p.get('focus'))};
+  }
   const surligne = [];
 
   function attendre(condition, delaiMs) {
@@ -59,6 +75,13 @@
     repondre({ok: true, zone_id: ordre.zone_id, lot_id: focus});
   }
 
+  const prete = () => attendre(() => typeof map !== 'undefined' && map && typeof list_zones === 'object', 15000);
+  if (seule) {
+    const ordre = ordreDeLAncre();
+    if (ordre) prete().then(ok => ok && montrer(ordre).catch(() => {}));
+    return;
+  }
+
   window.addEventListener('message', ev => {
     if (!PARENTS.includes(ev.origin) || ev.source !== window.parent) return;
     const o = ev.data;
@@ -68,6 +91,5 @@
     montrer(o).catch(() => repondre({ok: false, raison: 'erreur', zone_id: o.zone_id}));
   });
   // Prête quand la carte est construite (map-app.js crée `map` au chargement)
-  attendre(() => typeof map !== 'undefined' && map && typeof list_zones === 'object', 15000)
-    .then(ok => repondre({pret: ok}));
+  prete().then(ok => repondre({pret: ok}));
 })();

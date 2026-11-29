@@ -330,7 +330,15 @@
   /* ---------- carte des lots à côté de la conversation ----------
      La carte du site est chargée dans un cadre ; Dalila lui envoie un seul ordre, « montrer » une zone et des lots
      (identifiants donnés par les outils de Dalila, jamais par le texte du modèle). La carte ne répond que son état. */
-  const carte = {panneau: null, cadre: null, etat: null, prete: false, enAttente: null};
+  const carte = {panneau: null, cadre: null, etat: null, grand: null, prete: false, enAttente: null};
+  // Lien « agrandir » : la carte en grand reçoit le même ordre dans l'ancre (#dalila=…), lue par dalila-pont.js
+  function lienEnGrand(action) {
+    const p = new URLSearchParams({zone: String(action.zone_id)});
+    const lots = (action.lot_ids || []).filter(Number.isInteger).slice(0, 10);
+    if (lots.length) p.set('lots', lots.join(','));
+    if (Number.isInteger(action.focus)) p.set('focus', String(action.focus));
+    return `${CARTE_URL.split('#')[0]}#dalila=${p.toString().replace(/%2C/g, ',')}`;
+  }
   function construireCarte() {
     carte.etat = el('p', {class: 'dalila-note', role: 'status'});
     carte.cadre = el('iframe', {src: CARTE_URL, title: t('carteTitre'), class: 'dalila-carte-cadre', referrerpolicy: 'no-referrer',
@@ -339,7 +347,7 @@
       el('header', {class: 'dalila-carte-entete'},
         el('div', {}, el('h2', {}, t('carteTitre')), el('p', {}, t('carteNote'))),
         el('div', {class: 'dalila-actions'},
-          el('a', {class: 'dalila-icone', href: CARTE_URL, target: '_blank', rel: 'noopener noreferrer', title: t('carteGrand'), 'aria-label': t('carteGrand')}, icone('plein', 18)),
+          carte.grand = el('a', {class: 'dalila-icone', href: CARTE_URL, target: '_blank', rel: 'noopener noreferrer', title: t('carteGrand'), 'aria-label': t('carteGrand')}, icone('plein', 18)),
           el('button', {type: 'button', class: 'dalila-icone', title: t('carteFermer'), 'aria-label': t('carteFermer'), onclick: () => fermerCarte()}, icone('fermer')))),
       carte.etat, carte.cadre);
     document.body.append(carte.panneau);
@@ -352,6 +360,7 @@
     if (!CARTE_URL || !action || !Number.isInteger(action.zone_id)) return;
     if (!carte.panneau) construireCarte();
     carte.panneau.hidden = false; carte.etat.textContent = '';
+    carte.grand.href = lienEnGrand(action);
     document.body.classList.add('dalila-carte-ouverte');
     if (carte.prete) envoyerOrdre(action); else carte.enAttente = action;
   }
