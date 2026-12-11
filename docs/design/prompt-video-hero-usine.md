@@ -71,4 +71,4 @@ Relancer le script remplace la séquence précédente.
 
 ## 4. Droits
 
-Vérifiez que les conditions d'utilisation de l'outil autorisent la publication des vidéos générées, et conservez le prompt et la date de génération avec le projet. L'accueil indique « Images générées par IA · projet fictif » dès que la séquence est en place.
+Vérifiez que les conditions d'utilisation de l'outil autorisent la publication des vidéos générées, et conservez le prompt et la date de génération avec le projet. L'accueil n'affiche aucune mention sur l'origine des images (retirée le 29/11/2026).

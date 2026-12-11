@@ -42,12 +42,15 @@ CARTE = carte_origin()
 class Handler(StaticHandler):
     # img-src : la mascotte de Dalila est servie par l'API de Dalila (même origine que connect-src)
     # frame-src : seulement la carte des lots, pilotée par la bulle (dalila-pont.js côté carte)
-    csp = ("default-src 'self'; script-src 'self'; style-src 'self'; "
+    # media-src blob: : la réponse lue à voix haute par la bulle (audio construit dans la page, jamais d'URL externe)
+    csp = ("default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; "
            f"img-src 'self' data:{(' ' + DALILA) if DALILA else ''}; "
            f"frame-src {CARTE if CARTE else chr(39) + 'none' + chr(39)}; "
            f"connect-src 'self'{(' ' + DALILA) if DALILA else ''}; font-src 'self'; object-src 'none'; base-uri 'none'; "
            "form-action 'none'; frame-ancestors 'none'; worker-src 'none'; manifest-src 'self'")
     long_cache_prefixes = ('/animation/', '/gis-assets/_vendor/')
+    # Micro autorisé pour la page elle-même seulement : la bulle Dalila transcrit la question parlée (après accord)
+    permissions_policy = 'camera=(), microphone=(self), geolocation=(), payment=(), usb=()'
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT / 'public'), **kwargs)

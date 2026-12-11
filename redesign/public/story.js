@@ -3,9 +3,9 @@
 // from an AI-generated video). Until those frames exist, a procedural drawing stands in.
 (() => {
   const copy = {
-    fr: {label:'Illustration · projet fictif', labelVideo:'Images générées par IA · projet fictif', scroll:'Défiler pour découvrir', cta:'Trouver un terrain', skip:'Passer l’introduction', stages:[['Le terrain','Chaque usine commence par un terrain.','Un lot viabilisé au cœur d’une zone industrielle.'],['Le plan','Concevoir et planifier.','Implantation, accès et réseaux pensés dès le départ.'],['Le chantier','Construire avec précision.','Charpente, bardage et équipements prennent forme.'],['L’usine','Votre activité prend vie.','Une unité de production prête à fonctionner.']]},
-    en: {label:'Illustration · fictional project', labelVideo:'AI-generated imagery · fictional project', scroll:'Scroll to discover', cta:'Find land', skip:'Skip the introduction', stages:[['The land','Every factory starts with a plot.','A serviced lot at the heart of an industrial zone.'],['The plan','Design and plan.','Layout, access and utilities considered from the start.'],['Construction','Build with precision.','Steel frame, cladding and equipment take shape.'],['The factory','Your business comes to life.','A production unit ready to operate.']]},
-    ar: {label:'رسم توضيحي · مشروع افتراضي', labelVideo:'صور مولّدة بالذكاء الاصطناعي · مشروع افتراضي', scroll:'مرّر لاكتشاف المراحل', cta:'البحث عن مقسم', skip:'تخطي المقدمة', stages:[['الأرض','كل مصنع يبدأ بمقسم.','مقسم مهيأ في قلب منطقة صناعية.'],['المخطط','التصميم والتخطيط.','التموقع والمداخل والشبكات مدروسة منذ البداية.'],['الورشة','البناء بدقة.','الهيكل المعدني والكسوة والتجهيزات تتشكل.'],['المصنع','نشاطك يبدأ.','وحدة إنتاج جاهزة للعمل.']]}
+    fr: {scroll:'Défiler pour découvrir', cta:'Trouver un terrain', skip:'Passer l’introduction', stages:[['Le terrain','Chaque usine commence par un terrain.','Un lot viabilisé au cœur d’une zone industrielle.'],['Le plan','Concevoir et planifier.','Implantation, accès et réseaux pensés dès le départ.'],['Le chantier','Construire avec précision.','Charpente, bardage et équipements prennent forme.'],['L’usine','Votre activité prend vie.','Une unité de production prête à fonctionner.']]},
+    en: {scroll:'Scroll to discover', cta:'Find land', skip:'Skip the introduction', stages:[['The land','Every factory starts with a plot.','A serviced lot at the heart of an industrial zone.'],['The plan','Design and plan.','Layout, access and utilities considered from the start.'],['Construction','Build with precision.','Steel frame, cladding and equipment take shape.'],['The factory','Your business comes to life.','A production unit ready to operate.']]},
+    ar: {scroll:'مرّر لاكتشاف المراحل', cta:'البحث عن مقسم', skip:'تخطي المقدمة', stages:[['الأرض','كل مصنع يبدأ بمقسم.','مقسم مهيأ في قلب منطقة صناعية.'],['المخطط','التصميم والتخطيط.','التموقع والمداخل والشبكات مدروسة منذ البداية.'],['الورشة','البناء بدقة.','الهيكل المعدني والكسوة والتجهيزات تتشكل.'],['المصنع','نشاطك يبدأ.','وحدة إنتاج جاهزة للعمل.']]}
   };
   const FRAMES = '/animation/factory/';
   let bounds = [0, .18, .4, .78, 1];
@@ -390,7 +390,7 @@
   /* ---------- section markup and lifecycle ---------- */
   window.storyMarkup = lang => {
     const t = copy[lang] || copy.fr;
-    return `<section class="construction-story" aria-label="${t.label}"><div class="construction-sticky"><canvas class="construction-sequence" aria-hidden="true"></canvas><div class="construction-shade"></div><div class="construction-copy"><p class="construction-eyebrow" data-story-label>${t.label}</p><div class="construction-number"><span data-story-number>01</span> <small>/ 04</small></div><h1 data-story-heading>${t.stages[0][1]}</h1><p class="construction-subtitle" data-story-subtitle>${t.stages[0][2]}</p><div class="construction-actions"><a class="button" href="#terrains">${t.cta}</a><button type="button" class="construction-skip" data-story-skip>${t.skip} ↓</button></div></div><div class="construction-bottom"><div class="construction-stages">${t.stages.map((s, i) => `<button type="button" data-story-stage="${i}" aria-label="${String(i + 1).padStart(2, '0')} / 04 · ${s[0]}" ${i === 0 ? 'class="active" aria-current="step"' : ''}><span>0${i + 1}</span>${s[0]}</button>`).join('')}</div><span class="construction-scroll" aria-hidden="true">${t.scroll} ↓</span></div></div></section>`;
+    return `<section class="construction-story" aria-label="${t.stages[0][0]} → ${t.stages[3][0]}"><div class="construction-sticky"><canvas class="construction-sequence" aria-hidden="true"></canvas><div class="construction-shade"></div><div class="construction-copy"><div class="construction-number"><span data-story-number>01</span> <small>/ 04</small></div><h1 data-story-heading>${t.stages[0][1]}</h1><p class="construction-subtitle" data-story-subtitle>${t.stages[0][2]}</p><div class="construction-actions"><a class="button" href="#terrains">${t.cta}</a><button type="button" class="construction-skip" data-story-skip>${t.skip} ↓</button></div></div><div class="construction-bottom"><div class="construction-stages">${t.stages.map((s, i) => `<button type="button" data-story-stage="${i}" aria-label="${String(i + 1).padStart(2, '0')} / 04 · ${s[0]}" ${i === 0 ? 'class="active" aria-current="step"' : ''}><span>0${i + 1}</span>${s[0]}</button>`).join('')}</div><span class="construction-scroll" aria-hidden="true">${t.scroll} ↓</span></div></div></section>`;
   };
   window.destroyStory = () => { dispose(); dispose = () => {}; };
   window.initStory = lang => {
@@ -452,12 +452,7 @@
     manifest.then(m => {
       if (!m || !alive) return;
       if (Array.isArray(m.bounds) && m.bounds.length === 5 && m.bounds.every((v, i) => typeof v === 'number' && v >= 0 && v <= 1 && (!i || v > m.bounds[i - 1]))) bounds = m.bounds;
-      player = framePlayer(canvas, ctx, m, () => {
-        if (section.classList.contains('has-frames')) return;
-        section.classList.add('has-frames');
-        section.querySelector('[data-story-label]').textContent = t.labelVideo;
-        section.setAttribute('aria-label', t.labelVideo);
-      });
+      player = framePlayer(canvas, ctx, m, () => section.classList.add('has-frames'));
       stage = -1; update(progress);
     });
     dispose = () => { alive = false; if (player) player.dispose(); cancelAnimationFrame(raf); window.removeEventListener('scroll', scroll); window.removeEventListener('resize', resize); motion.removeEventListener('change', scroll); section.removeEventListener('click', click); };

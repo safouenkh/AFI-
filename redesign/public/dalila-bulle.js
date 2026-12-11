@@ -38,7 +38,11 @@
       avisQuestion: 'Qu’est-ce qui n’allait pas ?', avisCommentaire: 'Commentaire (facultatif)', avisEnvoyer: 'Envoyer',
       raisons: {pas_compris: 'Pas compris ma question', information_fausse: 'Information fausse', incomplete: 'Incomplète', autre: 'Autre'},
       carteEnvoyer: 'Envoyer mes réponses', carteVide: 'Répondez à au moins une question.', carteTrop: 'Réponses trop longues ({n}/500 caractères) : raccourcissez-les.',
-      erreurs: {trop_de_messages: 'Trop de messages en peu de temps. Réessayez dans quelques minutes.', delai_depasse: 'La réponse a pris trop de temps. Réessayez.',
+      micro: 'Parler', microStop: 'Arrêter et transcrire', ecoute: 'Je vous écoute… cliquez à nouveau pour arrêter.', transcription: 'Transcription…',
+      microAccord: 'Votre voix est envoyée à Dalila seulement pour être transcrite, puis effacée : rien n’est enregistré. Le texte reconnu s’affiche dans le champ ; vous le relisez avant de l’envoyer.', microOk: 'J’ai compris, parler',
+      microRefuse: 'Micro refusé ou absent : autorisez-le dans votre navigateur.', rienEntendu: 'Je n’ai rien entendu. Réessayez.',
+      lire: 'Écouter la réponse', arreter: 'Arrêter la lecture',
+      erreurs: {trop_de_messages: 'Trop de messages en peu de temps. Réessayez dans quelques minutes.', voix_indisponible: 'La voix est momentanément indisponible : écrivez votre question.', audio_trop_long: 'Message vocal trop long.', audio_invalide: 'Audio illisible. Réessayez.', delai_depasse: 'La réponse a pris trop de temps. Réessayez.',
         modele_indisponible: 'Dalila est momentanément indisponible. Réessayez plus tard.', identifiants_invalides: 'E-mail ou mot de passe incorrect.',
         email_deja_inscrit: 'Un compte existe déjà avec cet e-mail : connectez-vous.', email_invalide: 'Adresse e-mail invalide.',
         trop_de_tentatives: 'Trop de tentatives. Réessayez dans quelques minutes.', accord_requis: 'Merci d’accepter les conditions.',
@@ -63,7 +67,11 @@
       avisQuestion: 'What went wrong?', avisCommentaire: 'Comment (optional)', avisEnvoyer: 'Send',
       raisons: {pas_compris: 'Did not understand me', information_fausse: 'Wrong information', incomplete: 'Incomplete', autre: 'Other'},
       carteEnvoyer: 'Send my answers', carteVide: 'Answer at least one question.', carteTrop: 'Answers too long ({n}/500 characters): please shorten them.',
-      erreurs: {trop_de_messages: 'Too many messages. Try again in a few minutes.', delai_depasse: 'The answer took too long. Try again.',
+      micro: 'Speak', microStop: 'Stop and transcribe', ecoute: 'Listening… click again to stop.', transcription: 'Transcribing…',
+      microAccord: 'Your voice is sent to Dalila only to be transcribed, then deleted: nothing is recorded. The recognised text appears in the box; you read it before sending.', microOk: 'Understood, speak',
+      microRefuse: 'Microphone refused or missing: allow it in your browser.', rienEntendu: 'I heard nothing. Try again.',
+      lire: 'Listen to the answer', arreter: 'Stop reading',
+      erreurs: {trop_de_messages: 'Too many messages. Try again in a few minutes.', voix_indisponible: 'Voice is temporarily unavailable: please type your question.', audio_trop_long: 'Voice message too long.', audio_invalide: 'Unreadable audio. Try again.', delai_depasse: 'The answer took too long. Try again.',
         modele_indisponible: 'Dalila is temporarily unavailable. Try again later.', identifiants_invalides: 'Wrong e-mail or password.',
         email_deja_inscrit: 'An account already exists with this e-mail: sign in.', email_invalide: 'Invalid e-mail address.',
         trop_de_tentatives: 'Too many attempts. Try again in a few minutes.', accord_requis: 'Please accept the conditions.',
@@ -88,7 +96,11 @@
       avisQuestion: 'ما الذي لم يكن مناسباً؟', avisCommentaire: 'تعليق (اختياري)', avisEnvoyer: 'إرسال',
       raisons: {pas_compris: 'لم تفهم سؤالي', information_fausse: 'معلومة خاطئة', incomplete: 'غير كاملة', autre: 'أخرى'},
       carteEnvoyer: 'إرسال إجاباتي', carteVide: 'أجب عن سؤال واحد على الأقل.', carteTrop: 'الإجابات طويلة ({n}/500 حرف): يرجى اختصارها.',
-      erreurs: {trop_de_messages: 'رسائل كثيرة في وقت قصير. أعد المحاولة بعد دقائق.', delai_depasse: 'استغرقت الإجابة وقتاً طويلاً. أعد المحاولة.',
+      micro: 'تحدّث', microStop: 'إيقاف وتحويل إلى نص', ecoute: 'أستمع إليك… اضغط مرة أخرى للإيقاف.', transcription: 'جارٍ التحويل إلى نص…',
+      microAccord: 'يُرسل صوتك إلى دليلة فقط لتحويله إلى نص ثم يُحذف: لا يُسجَّل شيء. يظهر النص في الخانة وتراجعه قبل إرساله.', microOk: 'فهمت، أتحدّث',
+      microRefuse: 'الميكروفون مرفوض أو غير موجود: اسمح به في المتصفح.', rienEntendu: 'لم أسمع شيئاً. أعد المحاولة.',
+      lire: 'الاستماع إلى الإجابة', arreter: 'إيقاف القراءة',
+      erreurs: {trop_de_messages: 'رسائل كثيرة في وقت قصير. أعد المحاولة بعد دقائق.', voix_indisponible: 'الصوت غير متاح حالياً: اكتب سؤالك.', audio_trop_long: 'الرسالة الصوتية طويلة جداً.', audio_invalide: 'صوت غير مقروء. أعد المحاولة.', delai_depasse: 'استغرقت الإجابة وقتاً طويلاً. أعد المحاولة.',
         modele_indisponible: 'دليلة غير متاحة حالياً. أعد المحاولة لاحقاً.', identifiants_invalides: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
         email_deja_inscrit: 'يوجد حساب بهذا البريد: سجّل الدخول.', email_invalide: 'بريد إلكتروني غير صالح.',
         trop_de_tentatives: 'محاولات كثيرة. أعد المحاولة بعد دقائق.', accord_requis: 'يرجى قبول الشروط.',
@@ -131,7 +143,9 @@
     fermer: 'M6 6l12 12M18 6L6 18', corbeille: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', bulle: 'M4 5h16v11H9l-5 4z', pdf: 'M6 3h9l4 4v14H6zM14 3v5h5',
     pouce: 'M7 10.5v9H4.5v-9zM7 10.5l4-7c1.4 0 2.3 1.2 2 2.5l-.8 3.5h5.3a2 2 0 0 1 2 2.3l-1.2 6.5a2 2 0 0 1-2 1.7H7',
     pouce_bas: 'M7 13.5v-9H4.5v9zM7 13.5l4 7c1.4 0 2.3-1.2 2-2.5l-.8-3.5h5.3a2 2 0 0 0 2-2.3l-1.2-6.5a2 2 0 0 0-2-1.7H7',
-    carte: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14', plein: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'};
+    carte: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14', plein: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+    micro: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3', stop: 'M7 7h10v10H7z',
+    son: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11'};
   const icone = (nom, taille = 20) => {
     const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
     for (const [k, v] of Object.entries({width: taille, height: taille, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2',
@@ -236,13 +250,30 @@
   function rendreTexte(texte) {
     const choix = [], questions = [], bloc = el('div', {class: 'dalila-texte', dir: 'auto'});
     texte = texte.replace(/\[\[QUESTION:([^\]\n]*)\]\]/g, (_, corps) => { const q = lireQuestion(corps); if (q) questions.push(q); return ''; });
-    let liste = null;
+    let liste = null, tableau = [];
+    // Tableau écrit « | a | b | » (ex. « résume sous forme de tableau ») : vrai tableau, cellules construites une à une.
+    const finirTableau = () => {
+      if (!tableau.length) return;
+      const lignes = tableau.map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+      const separateur = l => l.every(c => /^:?-+:?$/.test(c));
+      const entete = lignes.length > 1 && separateur(lignes[1]);
+      const rangee = (cellules, tag) => el('tr', {}, cellules.map(c => el(tag, tag === 'th' ? {scope: 'col'} : {}, enLigne(c, choix))));
+      const corpsTableau = lignes.slice(entete ? 1 : 0).filter(l => !separateur(l));
+      bloc.append(el('div', {class: 'dalila-tableau'}, el('table', {},
+        entete ? el('thead', {}, rangee(lignes[0], 'th')) : null, el('tbody', {}, corpsTableau.map(l => rangee(l, 'td'))))));
+      tableau = [];
+    };
     for (const ligne of texte.split('\n')) {
+      if (/^\s*\|.*\|\s*$/.test(ligne)) { liste = null; tableau.push(ligne); continue; }
+      finirTableau();
+      const titre = ligne.match(/^\s*#{1,6}\s+(.*)$/);
+      if (titre) { liste = null; bloc.append(el('p', {class: 'dalila-intertitre'}, el('strong', {}, enLigne(titre[1].replace(/\*\*/g, ''), choix)))); continue; }
       const puce = ligne.match(/^\s*(?:[-*•]|\d{1,2}[.)])\s+(.*)$/);
       if (puce) { if (!liste) { liste = el('ul'); bloc.append(liste); } liste.append(el('li', {}, enLigne(puce[1], choix))); continue; }
       liste = null;
       if (ligne.trim()) bloc.append(el('p', {}, enLigne(ligne, choix)));
     }
+    finirTableau();
     return {bloc, choix, questions};
   }
 
@@ -253,7 +284,9 @@
   const saisie = el('textarea', {class: 'dalila-saisie', rows: '1', maxlength: '500'});
   const compteur = el('span', {class: 'dalila-compteur', 'aria-hidden': 'true'});
   const envoyerBtn = el('button', {type: 'submit', class: 'dalila-envoyer'});
-  const formulaire = el('form', {class: 'dalila-formulaire'}, el('label', {class: 'dalila-sr', for: 'dalila-saisie'}), saisie, compteur, envoyerBtn);
+  const microBtn = el('button', {type: 'button', class: 'dalila-micro', hidden: true});
+  const zoneVoix = el('div', {class: 'dalila-voix', role: 'status', hidden: true});
+  const formulaire = el('form', {class: 'dalila-formulaire'}, el('label', {class: 'dalila-sr', for: 'dalila-saisie'}), saisie, compteur, microBtn, envoyerBtn);
   saisie.id = 'dalila-saisie';
   const corps = el('div', {class: 'dalila-corps'});
   const entete = el('header', {class: 'dalila-entete'});
@@ -279,6 +312,7 @@
     formulaire.querySelector('label').textContent = t('placeholder');
     envoyerBtn.textContent = t('envoyer');
     compteur.textContent = t('compteur', {n: saisie.value.length});
+    peindreMicro();
     construireEntete();
     if (etat.vue !== 'chat') montrer(etat.vue);
   }
@@ -376,6 +410,110 @@
     if (d.ok === false) carte.etat.textContent = d.raison === 'zone_absente' ? t('carteZoneAbsente') : d.raison === 'lot_non_dessine' ? t('carteLotAbsent') : '';
   });
 
+  /* ---------- voix (BF7-BF9) ----------
+     Micro : accord affiché au premier usage ; l'audio part une fois, pour être transcrit, et n'est gardé nulle part.
+     Le texte reconnu va dans le champ : la personne le relit et l'envoie elle-même (BF7).
+     Écoute : chaque réponse de Dalila peut être lue à voix haute, dans la langue du texte (BF8).
+     Service de voix absent : les boutons restent cachés, l'écrit continue. */
+  const voix = {dispo: false, enregistreur: null, flux: null, morceaux: [], minuteur: null, lecteur: null, audio: null, annule: false};
+  const DUREE_MAX_MS = 30000;
+  function direVoix(texte, ...actions) {
+    zoneVoix.replaceChildren(...(texte ? [el('p', {}, texte), ...actions] : []));
+    zoneVoix.hidden = !texte;
+  }
+  function peindreMicro() {
+    const actif = !!voix.enregistreur;
+    microBtn.replaceChildren(icone(actif ? 'stop' : 'micro', 20));
+    microBtn.setAttribute('aria-label', actif ? t('microStop') : t('micro'));
+    microBtn.title = actif ? t('microStop') : t('micro');
+    microBtn.setAttribute('aria-pressed', String(actif));
+    microBtn.classList.toggle('actif', actif);
+  }
+  function arreterMicro(annuler = false) {
+    clearTimeout(voix.minuteur);
+    voix.annule = annuler;
+    if (voix.enregistreur && voix.enregistreur.state !== 'inactive') voix.enregistreur.stop();
+    else if (voix.flux) { voix.flux.getTracks().forEach(p => p.stop()); voix.flux = null; }
+  }
+  async function transcrire(blob) {
+    direVoix(t('transcription'));
+    microBtn.disabled = true;
+    try {
+      let r;
+      try {
+        r = await fetch(API + '/voix/transcrire', {method: 'POST', credentials: 'include', body: blob,
+          headers: {'Content-Type': (blob.type || 'audio/webm').split(';')[0], 'X-Dalila': '1'}});
+      } catch (e) { throw Object.assign(new Error('reseau'), {code: 'reseau'}); }
+      const corps = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error('http'), {code: corps?.detail?.code || 'defaut'});
+      const texte = (corps.texte || '').trim();
+      if (!texte) { direVoix(t('rienEntendu')); return; }
+      saisie.value = (saisie.value.trim() ? saisie.value.trim() + ' ' : '') + texte;
+      saisie.value = saisie.value.slice(0, 500);
+      compteur.textContent = t('compteur', {n: saisie.value.length}); ajuster();
+      direVoix(''); saisie.focus();
+    } catch (e) { direVoix(erreur(e.code)); }
+    finally { microBtn.disabled = false; }
+  }
+  async function demarrerMicro() {
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') { direVoix(t('microRefuse')); return; }
+    try { voix.flux = await navigator.mediaDevices.getUserMedia({audio: true}); }
+    catch (e) { direVoix(t('microRefuse')); return; }
+    const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'].find(m => MediaRecorder.isTypeSupported?.(m));
+    const rec = new MediaRecorder(voix.flux, type ? {mimeType: type} : undefined);
+    voix.morceaux = []; voix.annule = false; voix.enregistreur = rec;
+    rec.addEventListener('dataavailable', ev => { if (ev.data.size) voix.morceaux.push(ev.data); });
+    rec.addEventListener('stop', () => {
+      voix.flux?.getTracks().forEach(p => p.stop()); voix.flux = null; voix.enregistreur = null; peindreMicro();
+      const blob = new Blob(voix.morceaux, {type: rec.mimeType || type || 'audio/webm'}); voix.morceaux = [];
+      if (voix.annule) { direVoix(''); return; }
+      if (blob.size) transcrire(blob); else direVoix(t('rienEntendu'));
+    });
+    rec.start();
+    voix.minuteur = setTimeout(() => arreterMicro(), DUREE_MAX_MS);
+    peindreMicro(); direVoix(t('ecoute'));
+  }
+  microBtn.addEventListener('click', () => {
+    if (voix.enregistreur) { arreterMicro(); return; }
+    let accepte = false;
+    try { accepte = localStorage.getItem('dalila-micro-accord') === '1'; } catch (e) { /* stockage indisponible */ }
+    if (accepte) { demarrerMicro(); return; }
+    direVoix(t('microAccord'), el('button', {type: 'button', class: 'dalila-bouton', onclick: () => {
+      try { localStorage.setItem('dalila-micro-accord', '1'); } catch (e) { /* stockage indisponible */ }
+      demarrerMicro();
+    }}, t('microOk')));
+  });
+
+  function arreterLecture() {
+    if (voix.audio) { voix.audio.pause(); URL.revokeObjectURL(voix.audio.src); voix.audio = null; }
+    if (voix.lecteur) { voix.lecteur.setAttribute('aria-pressed', 'false'); voix.lecteur.replaceChildren(icone('son', 16)); voix.lecteur.title = t('lire'); voix.lecteur.setAttribute('aria-label', t('lire')); voix.lecteur = null; }
+  }
+  async function lireAVoixHaute(texte, btn) {
+    if (voix.lecteur === btn) { arreterLecture(); return; }
+    arreterLecture();
+    voix.lecteur = btn;
+    btn.setAttribute('aria-pressed', 'true'); btn.replaceChildren(icone('stop', 16)); btn.title = t('arreter'); btn.setAttribute('aria-label', t('arreter'));
+    try {
+      const r = await appel('/voix/lire', {method: 'POST', body: JSON.stringify({texte: texte.slice(0, 4000)})});
+      if (voix.lecteur !== btn) return;                         // arrêtée pendant la préparation
+      const octets = Uint8Array.from(atob(r.audio_base64), c => c.charCodeAt(0));
+      const audio = new Audio(URL.createObjectURL(new Blob([octets], {type: 'audio/wav'})));
+      voix.audio = audio;
+      audio.addEventListener('ended', () => { if (voix.audio === audio) arreterLecture(); });
+      await audio.play();
+    } catch (e) { if (voix.lecteur === btn) arreterLecture(); direVoix(erreur(e.code)); }
+  }
+  const boutonLire = texte => {
+    const b = el('button', {type: 'button', class: 'dalila-lire', hidden: !voix.dispo, title: t('lire'), 'aria-label': t('lire'), 'aria-pressed': 'false'}, icone('son', 16));
+    b.addEventListener('click', () => lireAVoixHaute(texte, b));
+    return b;
+  };
+  function activerVoix(dispo) {
+    voix.dispo = dispo;
+    microBtn.hidden = !dispo;
+    fil.querySelectorAll('.dalila-lire').forEach(b => { b.hidden = !dispo; });
+  }
+
   // Réponse de Dalila : la mascotte à côté de la bulle.
   const ligneDalila = message => el('div', {class: 'dalila-ligne'}, avatar('dalila-message-avatar', 30), message);
 
@@ -391,6 +529,7 @@
         el('ul', {}, extra.a_confirmer.map(p => el('li', {dir: 'auto'}, p.texte, p.note ? el('small', {}, ' — ' + p.note) : null)))));
       if (extra.sources?.length) bulle.append(el('details', {class: 'dalila-details'}, el('summary', {}, `${t('sources')} (${extra.sources.length})`),
         el('ul', {}, extra.sources.map(s => { const u = s.url && lienSur(s.url); return el('li', {dir: 'auto'}, u ? lien(u, s.titre || u) : (s.titre || ''), s.date ? el('small', {}, ' · ' + s.date) : null); }))));
+      bulle.append(boutonLire(texte));
       const mid = extra.message_id ?? (role === 'dalila' && extra.role === 'dalila' ? extra.id : null);
       if (mid && etat.conversation) bulle.append(barreAvis(mid, extra));
       fil.append(ligneDalila(bulle));
@@ -460,7 +599,7 @@
     construireEntete();
     corps.replaceChildren();
     if (vue === 'chat') {
-      corps.append(fil, formulaire);
+      corps.append(fil, zoneVoix, formulaire);
       if (message) fil.append(el('div', {class: 'dalila-message dalila-erreur', role: 'alert'}, message));
       return;
     }
@@ -563,14 +702,15 @@
     rendreFormulaire();
   }
 
-  function ajuster() { saisie.style.height = 'auto'; saisie.style.height = Math.min(saisie.scrollHeight, 140) + 'px'; }
+  // + bordures : sans elles le champ gardait 2 px de trop peu et affichait une barre de défilement.
+  function ajuster() { saisie.style.height = 'auto'; saisie.style.height = Math.min(saisie.scrollHeight + saisie.offsetHeight - saisie.clientHeight, 140) + 'px'; }
 
   function basculer(ouvrir) {
     etat.ouvert = ouvrir;
     panneau.hidden = !ouvrir;
     bouton.setAttribute('aria-expanded', String(ouvrir));
     document.body.classList.toggle('dalila-ouverte', ouvrir);
-    if (!ouvrir) fermerCarte();
+    if (!ouvrir) { fermerCarte(); arreterMicro(true); arreterLecture(); }
     if (ouvrir) { if (etat.vue === 'chat') saisie.focus(); } else bouton.focus();
   }
 
@@ -595,4 +735,5 @@
     try { id = localStorage.getItem('dalila-conversation'); } catch (e) { /* stockage indisponible */ }
     if (id && /^[0-9a-f-]{36}$/.test(id)) await ouvrirConversation(id);
   }).catch(() => { /* API injoignable : l'erreur s'affiche au premier envoi */ });
+  appel('/voix/etat', {method: 'GET'}).then(r => activerVoix(!!r.disponible)).catch(() => activerVoix(false));
 })();
